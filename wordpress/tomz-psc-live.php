@@ -157,7 +157,7 @@ if (!function_exists('tomz_psc_live_render')) {
             ?>
               <section class="photo-place">
                 <h3><?php echo $e($photo_name); ?></h3>
-                <p class="photo-coord">GPS: <?php echo $e($coords['latitude'] ?? '55.153977'); ?>, <?php echo $e($coords['longitude'] ?? '10.685859'); ?></p>
+                <p class="photo-coord">GPS: <?php echo $e($coords['latitude'] ?? ($photo_key === 'gudbjerg' ? '55.153977' : '55.781502')); ?>, <?php echo $e($coords['longitude'] ?? ($photo_key === 'gudbjerg' ? '10.685859' : '12.166170')); ?></p>
                 <div class="photo-row">
                   <strong>I AFTEN · SOLEN FRA −1° TIL −6°</strong>
                   <div class="photo-time"><?php echo $e($evening['label'] ?? 'Afventer beregning'); ?></div>
