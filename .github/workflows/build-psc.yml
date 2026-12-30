@@ -41,12 +41,12 @@ jobs:
 
       - name: Check PSC alert and send email if conditions are met
         env:
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_SECURITY: ${{ secrets.SMTP_SECURITY }}
+          SMTP_HOST: mail.tomz.dk
+          SMTP_PORT: "465"
+          SMTP_SECURITY: ssl
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_FROM: kontakt@tomz.dk
         run: python processor/send_psc_alert.py
 
       - name: Commit forecast and alert state
