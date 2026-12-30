@@ -16,8 +16,8 @@
       "key": "denmark",
       "label": "Danmark",
       "coordinates": {
-        "latitude": 56.0,
-        "longitude": 10.0
+        "latitude": 56,
+        "longitude": 10
       },
       "forecast": [
         {
@@ -26,33 +26,33 @@
             {
               "pressure_hpa": 100,
               "temperature_c": -59.5,
-              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
               "temperature_c": -64.5,
-              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -71.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -71,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -78.0,
-              "relative_humidity_model_pct": 13.0,
+              "temperature_c": -78,
+              "relative_humidity_model_pct": 13,
               "relative_humidity_ice_pct": 24.8,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -78.0,
+          "coldest_temperature_c": -78,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -69,29 +69,29 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -60.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -60,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -65.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -65,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -71.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -71,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -77.5,
-              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 17.2,
               "ice_supersaturated": false
             }
@@ -114,28 +114,28 @@
             {
               "pressure_hpa": 100,
               "temperature_c": -60.5,
-              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
               "temperature_c": -65.5,
-              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -71.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -71,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -77.5,
-              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 17.2,
               "ice_supersaturated": false
             }
@@ -157,29 +157,29 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -61.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -61,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -66.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -66,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -71.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -71,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -77.5,
-              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_model_pct": 13,
               "relative_humidity_ice_pct": 24.8,
               "ice_supersaturated": false
             }
@@ -201,29 +201,29 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -61.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -61,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -66.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -66,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "temperature_c": -71.5,
-              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -77.5,
-              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_model_pct": 13,
               "relative_humidity_ice_pct": 24.8,
               "ice_supersaturated": false
             }
@@ -245,34 +245,34 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -61.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -61,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
               "temperature_c": -65.5,
-              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -72.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -72,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -77.0,
-              "relative_humidity_model_pct": 13.0,
+              "temperature_c": -77,
+              "relative_humidity_model_pct": 13,
               "relative_humidity_ice_pct": 24.7,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -77.0,
+          "coldest_temperature_c": -77,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -289,29 +289,29 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -61.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -61,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
               "temperature_c": -66.5,
-              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "temperature_c": -72.5,
-              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -76.5,
-              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_model_pct": 13,
               "relative_humidity_ice_pct": 24.6,
               "ice_supersaturated": false
             }
@@ -333,34 +333,34 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -62.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -62,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -67.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -67,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -72.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -72,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -76.0,
-              "relative_humidity_model_pct": 9.0,
-              "relative_humidity_ice_pct": 17.0,
+              "temperature_c": -76,
+              "relative_humidity_model_pct": 9,
+              "relative_humidity_ice_pct": 17,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -76.0,
+          "coldest_temperature_c": -76,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -377,29 +377,29 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -62.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -62,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -67.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -67,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -72.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -72,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -76.5,
-              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_model_pct": 13,
               "relative_humidity_ice_pct": 24.6,
               "ice_supersaturated": false
             }
@@ -421,30 +421,30 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -62.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -62,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -66.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -66,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -73.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -73,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.9,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -75.5,
-              "relative_humidity_model_pct": 9.0,
-              "relative_humidity_ice_pct": 17.0,
+              "relative_humidity_model_pct": 9,
+              "relative_humidity_ice_pct": 17,
               "ice_supersaturated": false
             }
           ],
@@ -466,33 +466,33 @@
             {
               "pressure_hpa": 100,
               "temperature_c": -62.5,
-              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -66.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -66,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -74.0,
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 15.0,
+              "temperature_c": -74,
+              "relative_humidity_model_pct": 8,
+              "relative_humidity_ice_pct": 15,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -75.0,
-              "relative_humidity_model_pct": 9.0,
+              "temperature_c": -75,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 16.9,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -75.0,
+          "coldest_temperature_c": -75,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -509,34 +509,34 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -63.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -63,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -66.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -66,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -74.0,
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 15.0,
+              "temperature_c": -74,
+              "relative_humidity_model_pct": 8,
+              "relative_humidity_ice_pct": 15,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -75.0,
-              "relative_humidity_model_pct": 9.0,
+              "temperature_c": -75,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 16.9,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -75.0,
+          "coldest_temperature_c": -75,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -553,30 +553,30 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -64.0,
-              "relative_humidity_model_pct": 7.0,
+              "temperature_c": -64,
+              "relative_humidity_model_pct": 7,
               "relative_humidity_ice_pct": 12.4,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -66.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -66,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "temperature_c": -73.5,
-              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.9,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -75.5,
-              "relative_humidity_model_pct": 9.0,
-              "relative_humidity_ice_pct": 17.0,
+              "relative_humidity_model_pct": 9,
+              "relative_humidity_ice_pct": 17,
               "ice_supersaturated": false
             }
           ],
@@ -598,28 +598,28 @@
             {
               "pressure_hpa": 100,
               "temperature_c": -63.5,
-              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_model_pct": 7,
               "relative_humidity_ice_pct": 12.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -67.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -67,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -72.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -72,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -76.5,
-              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_model_pct": 13,
               "relative_humidity_ice_pct": 24.6,
               "ice_supersaturated": false
             }
@@ -641,34 +641,34 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -63.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -63,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -68.0,
-              "relative_humidity_model_pct": 7.0,
+              "temperature_c": -68,
+              "relative_humidity_model_pct": 7,
               "relative_humidity_ice_pct": 12.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "temperature_c": -70.5,
-              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -78.0,
-              "relative_humidity_model_pct": 13.0,
+              "temperature_c": -78,
+              "relative_humidity_model_pct": 13,
               "relative_humidity_ice_pct": 24.8,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -78.0,
+          "coldest_temperature_c": -78,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -686,33 +686,33 @@
             {
               "pressure_hpa": 100,
               "temperature_c": -62.5,
-              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -68.0,
-              "relative_humidity_model_pct": 7.0,
+              "temperature_c": -68,
+              "relative_humidity_model_pct": 7,
               "relative_humidity_ice_pct": 12.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -71.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -71,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -78.0,
-              "relative_humidity_model_pct": 13.0,
+              "temperature_c": -78,
+              "relative_humidity_model_pct": 13,
               "relative_humidity_ice_pct": 24.8,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -78.0,
+          "coldest_temperature_c": -78,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -730,28 +730,28 @@
             {
               "pressure_hpa": 100,
               "temperature_c": -62.5,
-              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -68.0,
-              "relative_humidity_model_pct": 7.0,
+              "temperature_c": -68,
+              "relative_humidity_model_pct": 7,
               "relative_humidity_ice_pct": 12.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -72.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -72,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -76.5,
-              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 17.1,
               "ice_supersaturated": false
             }
@@ -774,29 +774,29 @@
             {
               "pressure_hpa": 100,
               "temperature_c": -62.5,
-              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -68.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -68,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "temperature_c": -72.5,
-              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -75.5,
-              "relative_humidity_model_pct": 9.0,
-              "relative_humidity_ice_pct": 17.0,
+              "relative_humidity_model_pct": 9,
+              "relative_humidity_ice_pct": 17,
               "ice_supersaturated": false
             }
           ],
@@ -818,33 +818,33 @@
             {
               "pressure_hpa": 100,
               "temperature_c": -62.5,
-              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -68.0,
-              "relative_humidity_model_pct": 7.0,
+              "temperature_c": -68,
+              "relative_humidity_model_pct": 7,
               "relative_humidity_ice_pct": 12.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -73.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -73,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.9,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -75.0,
-              "relative_humidity_model_pct": 9.0,
+              "temperature_c": -75,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 16.9,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -75.0,
+          "coldest_temperature_c": -75,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -861,30 +861,30 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -63.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -63,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -68.0,
-              "relative_humidity_model_pct": 7.0,
+              "temperature_c": -68,
+              "relative_humidity_model_pct": 7,
               "relative_humidity_ice_pct": 12.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "temperature_c": -72.5,
-              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -75.5,
-              "relative_humidity_model_pct": 9.0,
-              "relative_humidity_ice_pct": 17.0,
+              "relative_humidity_model_pct": 9,
+              "relative_humidity_ice_pct": 17,
               "ice_supersaturated": false
             }
           ],
@@ -905,34 +905,34 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -63.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -63,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -68.0,
-              "relative_humidity_model_pct": 7.0,
+              "temperature_c": -68,
+              "relative_humidity_model_pct": 7,
               "relative_humidity_ice_pct": 12.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "temperature_c": -72.5,
-              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -75.0,
-              "relative_humidity_model_pct": 9.0,
+              "temperature_c": -75,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 16.9,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -75.0,
+          "coldest_temperature_c": -75,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -949,34 +949,34 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -63.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -63,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -68.0,
-              "relative_humidity_model_pct": 7.0,
+              "temperature_c": -68,
+              "relative_humidity_model_pct": 7,
               "relative_humidity_ice_pct": 12.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -72.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -72,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -75.0,
-              "relative_humidity_model_pct": 9.0,
+              "temperature_c": -75,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 16.9,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -75.0,
+          "coldest_temperature_c": -75,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -993,29 +993,29 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -63.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -63,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
               "temperature_c": -67.5,
-              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -72.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -72,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -74.5,
-              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 16.9,
               "ice_supersaturated": false
             }
@@ -1038,33 +1038,33 @@
             {
               "pressure_hpa": 100,
               "temperature_c": -63.5,
-              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
               "temperature_c": -67.5,
-              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "temperature_c": -72.5,
-              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
-              "temperature_c": -74.0,
-              "relative_humidity_model_pct": 9.0,
+              "temperature_c": -74,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 16.8,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -74.0,
+          "coldest_temperature_c": -74,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "not_active",
@@ -1083,29 +1083,29 @@
           "profile": [
             {
               "pressure_hpa": 100,
-              "temperature_c": -61.0,
-              "relative_humidity_model_pct": 3.0,
+              "temperature_c": -61,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.2,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -66.0,
-              "relative_humidity_model_pct": 4.0,
+              "temperature_c": -66,
+              "relative_humidity_model_pct": 4,
               "relative_humidity_ice_pct": 7.1,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "temperature_c": -71.5,
-              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -77.5,
-              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_model_pct": 13,
               "relative_humidity_ice_pct": 24.8,
               "ice_supersaturated": false
             }
@@ -1128,28 +1128,28 @@
             {
               "pressure_hpa": 100,
               "temperature_c": -62.5,
-              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_model_pct": 3,
               "relative_humidity_ice_pct": 5.3,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 70,
-              "temperature_c": -68.0,
-              "relative_humidity_model_pct": 7.0,
+              "temperature_c": -68,
+              "relative_humidity_model_pct": 7,
               "relative_humidity_ice_pct": 12.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
-              "temperature_c": -72.0,
-              "relative_humidity_model_pct": 8.0,
+              "temperature_c": -72,
+              "relative_humidity_model_pct": 8,
               "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 30,
               "temperature_c": -76.5,
-              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_model_pct": 9,
               "relative_humidity_ice_pct": 17.1,
               "ice_supersaturated": false
             }
@@ -1175,15 +1175,15 @@
     "analysis": {
       "status": "INAKTIV",
       "status_code": "inactive",
-      "analysis_surface_k": 450.0,
+      "analysis_surface_k": 450,
       "method": "Nash et al. (1996) equivalent-latitude PV-gradient/wind criterion",
       "vortex_edge_equivalent_latitude_deg": 67.5,
       "vortex_edge_pv_pvu": 27.17,
       "vortex_edge_wind_p90_ms": 28.52,
       "nash_15_2_ms_reference_exceeded": true,
       "south_scandinavia_reference": {
-        "latitude": 59.0,
-        "longitude": 12.0
+        "latitude": 59,
+        "longitude": 12
       },
       "south_scandinavia_pv_pvu": 20.76,
       "south_scandinavia_equivalent_latitude_deg": 51.8,
@@ -1213,17 +1213,58 @@
       "computed_at_utc": "2026-12-30T13:43:24.374990+00:00",
       "grid_spacing_deg": 0.5,
       "pressure_levels_hpa": [
-        100.0,
-        70.0,
-        50.0,
-        40.0,
-        30.0,
-        20.0,
-        15.0,
-        10.0
+        100,
+        70,
+        50,
+        40,
+        30,
+        20,
+        15,
+        10
       ]
     },
     "reason": "Status is based on a hemispheric 450 K Ertel-PV vortex-edge diagnosis."
   },
-  "warnings": []
+  "warnings": [],
+  "photo_windows": {
+    "gudbjerg": {
+      "name": "Gudbjerg",
+      "coordinates": {
+        "latitude": 55.153977,
+        "longitude": 10.685859
+      },
+      "evening": {
+        "date": "2026-12-30",
+        "start": "2026-12-30T15:56+01:00",
+        "end": "2026-12-30T16:40+01:00",
+        "label": "15:56–16:40"
+      },
+      "morning": {
+        "date": "2026-12-31",
+        "start": "2026-12-31T07:57+01:00",
+        "end": "2026-12-31T08:41+01:00",
+        "label": "07:57–08:41"
+      }
+    },
+    "olstykke": {
+      "name": "Ølstykke",
+      "coordinates": {
+        "latitude": 55.781502,
+        "longitude": 12.16617
+      },
+      "evening": {
+        "date": "2026-12-30",
+        "start": "2026-12-30T15:47+01:00",
+        "end": "2026-12-30T16:32+01:00",
+        "label": "15:47–16:32"
+      },
+      "morning": {
+        "date": "2026-12-31",
+        "start": "2026-12-31T07:54+01:00",
+        "end": "2026-12-31T08:39+01:00",
+        "label": "07:54–08:39"
+      }
+    }
+  },
+  "photo_windows_updated_at": "2026-12-30T15:18:00+01:00"
 }
