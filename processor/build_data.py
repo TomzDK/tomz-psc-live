@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Build a cautious, model-derived PSC Type II potential forecast."""
+from __future__ import annotations
+
+import json
+import math
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data" / "psc-live.json"
+API = "https://api.open-meteo.com/v1/gfs"
+TZ = ZoneInfo("Europe/Copenhagen")
+LEVELS = (100, 70, 50, 30)  # GFS API pressure levels documented for this endpoint
+LOCATIONS = {
+    "denmark": {"label": "Danmark", "latitude": 56.0, "longitude": 10.0},
+    "south_scandinavia": {"label": "Sydskandinavien", "latitude": 59.0, "longitude": 12.0},
+}
+
+def saturation_vapour_pressure_water(t: float) -> float:
+    """Murphy & Koop (2005), liquid water saturation vapour pressure, Pa."""
+    return math.exp(54.842763 - 6763.22 / t - 4.210 * math.log(t)
+                    + 0.000367 * t
+                    + math.tanh(0.0415 * (t - 218.8))
+                    * (53.878 - 1331.22 / t - 9.44523 * math.log(t)
+                       + 0.014025 * t))
+
+def saturation_vapour_pressure_ice(t: float) -> float:
+    """Murphy & Koop (2005), ice saturation vapour pressure, Pa."""
+    return math.exp(9.550426 - 5723.265 / t + 3.53068 * math.log(t)
+                    - 0.00728332 * t)
+
+def ice_relative_humidity(temp_c: float, rh_water_pct: float) -> float:
+    """Convert model RH (assumed relative to liquid water) to RH over ice."""
+    t = temp_c + 273.15
+    if not (150.0 < t < 273.16 and math.isfinite(rh_water_pct)):
+        raise ValueError("Temperature or humidity outside calculation domain")
+    return rh_water_pct * saturation_vapour_pressure_water(t) / saturation_vapour_pressure_ice(t)
+
+def temperature_class(temp_c: float | None) -> dict:
+    if temp_c is None:
+        return {"code": "unknown", "label": "TEMPERATURDATA MANGLER", "color": "grey"}
+    if temp_c > -85.15:
+        return {"code": "not_active", "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER", "color": "red"}
+    if temp_c > -86.0:
+        return {"code": "active_potential", "label": "AKTIVE POLARE STRATOSFÆRISKE SKYER", "color": "orange"}
+    if temp_c > -88.0:
+        return {"code": "strong_potential", "label": "KRAFTIGE POLARE STRATOSFÆRISKE SKYER", "color": "light-green"}
+    return {"code": "extreme_potential", "label": "EKSTREME FORHOLD", "color": "green"}
+
+def fetch_location(key: str, loc: dict) -> dict:
+    hourly = []
+    for level in LEVELS:
+        hourly += [f"temperature_{level}hPa", f"relative_humidity_{level}hPa"]
+    params = {
+        "latitude": loc["latitude"], "longitude": loc["longitude"],
+        "hourly": ",".join(hourly), "forecast_hours": 24,
+        "timezone": "Europe/Copenhagen", "temperature_unit": "celsius",
+        "wind_speed_unit": "ms"
+    }
+    response = requests.get(API, params=params, timeout=45)
+    response.raise_for_status()
+    payload = response.json()
+    h = payload.get("hourly") or {}
+    times = h.get("time") or []
+    if not times:
+        raise RuntimeError(f"No hourly timestamps returned for {key}")
+    count = min(24, len(times))
+    forecast = []
+    for i in range(count):
+        profile = []
+        for level in LEVELS:
+            tv = (h.get(f"temperature_{level}hPa") or [None] * count)[i]
+            rhv = (h.get(f"relative_humidity_{level}hPa") or [None] * count)[i]
+            if tv is None or rhv is None:
+                continue
+            try:
+                rh_ice = ice_relative_humidity(float(tv), float(rhv))
+            except (ValueError, OverflowError):
+                rh_ice = None
+            profile.append({
+                "pressure_hpa": level,
+                "temperature_c": round(float(tv), 2),
+                "relative_humidity_model_pct": round(float(rhv), 2),
+                "relative_humidity_ice_pct": round(rh_ice, 1) if rh_ice is not None else None,
+                "ice_supersaturated": bool(rh_ice is not None and rh_ice >= 100.0)
+            })
+        valid_temps = [p["temperature_c"] for p in profile]
+        coldest = min(valid_temps) if valid_temps else None
+        coldest_level = next((p["pressure_hpa"] for p in profile
+                              if p["temperature_c"] == coldest), None)
+        supersaturated = [p for p in profile if p["ice_supersaturated"]]
+        dt = datetime.fromisoformat(times[i])
+        forecast.append({
+            "time": dt.isoformat(),
+            "profile": profile,
+            "coldest_temperature_c": round(coldest, 2) if coldest is not None else None,
+            "coldest_pressure_hpa": coldest_level,
+            "temperature_class": temperature_class(coldest),
+            "ice_supersaturation_detected": bool(supersaturated),
+            "ice_supersaturated_levels_hpa": [p["pressure_hpa"] for p in supersaturated],
+            "psc_type_ii_model_potential": bool(coldest is not None and coldest <= -85.15 and supersaturated),
+            "quality": "limited" if len(profile) < len(LEVELS) else "model_estimate"
+        })
+    # Retain only timestamps in the next 24-hour window relative to retrieval.
+    now = datetime.now(TZ)
+    forecast = [x for x in forecast if now <= datetime.fromisoformat(x["time"]).astimezone(TZ)
+                <= now.replace(minute=0, second=0, microsecond=0).replace(hour=now.hour) 
+                + __import__("datetime").timedelta(hours=24)]
+    return {
+        "key": key, "label": loc["label"],
+        "coordinates": {"latitude": loc["latitude"], "longitude": loc["longitude"]},
+        "forecast": forecast,
+        "observations": [x for x in forecast if datetime.fromisoformat(x["time"]).hour in (6, 18)]
+    }
+
+def main() -> int:
+    generated = datetime.now(timezone.utc).isoformat()
+    result = {
+        "schema_version": 1,
+        "generated_at_utc": generated,
+        "source": "Open-Meteo GFS",
+        "source_url": "https://open-meteo.com/en/docs/gfs-api",
+        "forecast_hours": 24,
+        "pressure_levels_hpa": list(LEVELS),
+        "scientific_note": (
+            "Model-derived potential only; not satellite confirmation. Upper-stratospheric "
+            "humidity is uncertain. RH over ice is estimated by converting model RH assumed "
+            "relative to liquid water using Murphy-Koop saturation vapour pressures."
+        ),
+        "locations": {}
+    }
+    errors = []
+    for key, loc in LOCATIONS.items():
+        try:
+            result["locations"][key] = fetch_location(key, loc)
+        except Exception as exc:
+            errors.append(f"{key}: {type(exc).__name__}: {exc}")
+            result["locations"][key] = {
+                "key": key, "label": loc["label"],
+                "coordinates": {"latitude": loc["latitude"], "longitude": loc["longitude"]},
+                "forecast": [], "observations": [], "error": str(exc)
+            }
+    result["polar_vortex"] = {
+        "denmark": "ANALYSE AFVENTES",
+        "south_scandinavia": "ANALYSE AFVENTES",
+        "reason": "A validated hemispheric PV-gradient analysis is not implemented in this release."
+    }
+    result["warnings"] = errors
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Wrote {OUT}")
+    if errors:
+        print("\\n".join(errors), file=sys.stderr)
+        return 0  # JSON includes explicit per-location error state; workflow can publish it.
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
