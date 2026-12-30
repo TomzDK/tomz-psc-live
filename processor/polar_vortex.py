@@ -276,11 +276,14 @@ def diagnose_edge(
     wind_values = wind_smooth[valid]
     pv_mean = np.full(len(bins) - 1, np.nan)
     wind_mean = np.full(len(bins) - 1, np.nan)
+    wind_p90 = np.full(len(bins) - 1, np.nan)
     for i in range(len(pv_mean)):
         mask = bin_index == i
         if np.any(mask):
             pv_mean[i] = np.average(pv_values[mask], weights=weights[mask])
             wind_mean[i] = np.average(wind_values[mask], weights=weights[mask])
+            # Robust approximation of the strongest wind along each PV contour.
+            wind_p90[i] = float(np.nanpercentile(wind_values[mask], 90))
 
     centres = (bins[:-1] + bins[1:]) / 2.0
     good = np.isfinite(pv_mean) & np.isfinite(wind_mean)
@@ -288,9 +291,10 @@ def diagnose_edge(
         raise RuntimeError("Too few populated equivalent-latitude bins to locate the vortex edge")
     pv_interp = np.interp(centres, centres[good], pv_mean[good])
     wind_interp = np.interp(centres, centres[good], wind_mean[good])
+    wind_p90_interp = np.interp(centres, centres[good], wind_p90[good])
     gradient = np.gradient(pv_interp, centres)
     # Nash criterion: strongest PV gradient, constrained/weighted by the wind jet.
-    score = np.abs(gradient) * np.maximum(wind_interp, 0.0)
+    score = np.abs(gradient) * np.maximum(wind_p90_interp, 0.0)
     candidate = (centres >= MIN_EQ_LAT) & (centres <= MAX_EQ_LAT)
     score[~candidate] = -np.inf
     edge_i = int(np.argmax(score))
@@ -299,7 +303,13 @@ def diagnose_edge(
 
     edge_lat = float(centres[edge_i])
     edge_pv = float(pv_interp[edge_i])
-    edge_wind = float(wind_interp[edge_i])
+    edge_wind = float(wind_p90_interp[edge_i])
+    if edge_wind < 15.2:
+        raise RuntimeError(
+            f"PV-gradient edge wind is {edge_wind:.1f} m/s, below the "
+            "15.2 m/s 450 K vortex onset/breakup reference in Nash et al. (1996); "
+            "the vortex edge is not considered sufficiently established for a Denmark classification."
+        )
     denmark_i = int(np.argmin(np.abs(lat_deg - DENMARK_LAT)))
     # Handle longitudes that may be represented as 0..360.
     lon_wrapped = np.mod(lon_deg, 360.0)
@@ -347,7 +357,8 @@ def diagnose_edge(
         "method": "Nash et al. (1996) equivalent-latitude PV-gradient/wind criterion",
         "vortex_edge_equivalent_latitude_deg": round(edge_lat, 2),
         "vortex_edge_pv_pvu": round(edge_pv, 2),
-        "vortex_edge_mean_wind_ms": round(edge_wind, 2),
+        "vortex_edge_wind_p90_ms": round(edge_wind, 2),
+        "nash_15_2_ms_reference_exceeded": True,
         "denmark_reference": {"latitude": DENMARK_LAT, "longitude": DENMARK_LON},
         "denmark_pv_pvu": round(denmark_pv, 2),
         "denmark_equivalent_latitude_deg": round(denmark_eq_lat, 2),
