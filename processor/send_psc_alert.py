@@ -86,12 +86,12 @@ def make_message(matches: list[dict], vortex: dict) -> str:
 
 
 def send_email(body: str) -> None:
-    host = os.environ.get("SMTP_HOST", "").strip()
+    host = os.environ.get("SMTP_HOST", "mail.tomz.dk").strip()
     username = os.environ.get("SMTP_USERNAME", "").strip()
     password = os.environ.get("SMTP_PASSWORD", "")
-    sender = os.environ.get("MAIL_FROM", username).strip()
-    port = int(os.environ.get("SMTP_PORT", "587"))
-    security = os.environ.get("SMTP_SECURITY", "starttls").strip().lower()
+    sender = os.environ.get("MAIL_FROM", "kontakt@tomz.dk").strip()
+    port = int(os.environ.get("SMTP_PORT", "465"))
+    security = os.environ.get("SMTP_SECURITY", "ssl").strip().lower()
     missing = [name for name, value in {
         "SMTP_HOST": host, "SMTP_USERNAME": username,
         "SMTP_PASSWORD": password, "MAIL_FROM": sender
