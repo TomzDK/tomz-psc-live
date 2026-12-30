@@ -173,6 +173,8 @@ if (!function_exists('tomz_psc_live_render')) {
             .tomz-psc .vortex-wrap{text-align:left!important;padding:12px 0 4px!important}
             .tomz-psc .vortex-live-data{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;color:var(--muted);font-size:11px}
             .tomz-psc .vortex-live-data strong{color:#edf1f4;font-weight:700;font-variant-numeric:tabular-nums}
+            .tomz-psc .vortex-scale{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.45}
+            .tomz-psc .vortex-scale strong{color:#edf1f4;font-weight:700}
             .tomz-psc .forecast-details{margin-top:20px;border:1px solid var(--line);border-radius:6px;background:#12171c;overflow:hidden}
             .tomz-psc .forecast-details summary{cursor:pointer;list-style:none;padding:12px 14px;font-size:14px;font-weight:700;color:#fff}
             .tomz-psc .forecast-details summary::-webkit-details-marker{display:none}
@@ -264,6 +266,12 @@ if (!function_exists('tomz_psc_live_render')) {
                       <?php if (is_numeric($edge_lat)) : ?><span>Virvelkant: <strong><?php echo $e(number_format_i18n((float)$edge_lat,1)); ?>°N</strong></span><?php endif; ?>
                     </div>
                   <?php endif; ?>
+                  <div class="vortex-scale" aria-label="Vindstyrke kategorier">
+                    <span>Under 15 m/s: <strong>SVAG</strong></span>
+                    <span>15–25 m/s: <strong>MODERAT</strong></span>
+                    <span>25–40 m/s: <strong>KRAFTIG</strong></span>
+                    <span>Over 40 m/s: <strong>MEGET KRAFTIG</strong></span>
+                  </div>
                 </div>
               </div>
 
