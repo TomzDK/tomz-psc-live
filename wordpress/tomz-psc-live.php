@@ -72,10 +72,9 @@ if (!function_exists('tomz_psc_live_render')) {
             $url = add_query_arg(array(
                 'dataset' => 'mtg_cpp_products_1.0',
                 'service' => 'WCS',
-                'version' => '2.0.1',
                 'request' => 'GetCoverage',
                 'coverage' => 'cloud_area_fraction',
-                'format' => 'AAIGRID',
+                'format' => 'aaigrid',
                 'crs' => 'EPSG:4326',
                 'bbox' => implode(',', $bbox),
                 'width' => 75,
