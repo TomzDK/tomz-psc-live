@@ -171,6 +171,14 @@ if (!function_exists('tomz_psc_live_render')) {
             .tomz-psc .vortex-indicator.inactive{background:#492323;color:#ff7777;border:1px solid #a84242}
             .tomz-psc .vortex-indicator.pending{background:#493b1e;color:#ffd16b;border:1px solid #94712d}
             .tomz-psc .vortex-wrap{text-align:left!important;padding:12px 0 4px!important}
+            .tomz-psc .vortex-live-data{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;color:var(--muted);font-size:11px}
+            .tomz-psc .vortex-live-data strong{color:#edf1f4;font-weight:700;font-variant-numeric:tabular-nums}
+            .tomz-psc .forecast-details{margin-top:20px;border:1px solid var(--line);border-radius:6px;background:#12171c;overflow:hidden}
+            .tomz-psc .forecast-details summary{cursor:pointer;list-style:none;padding:12px 14px;font-size:14px;font-weight:700;color:#fff}
+            .tomz-psc .forecast-details summary::-webkit-details-marker{display:none}
+            .tomz-psc .forecast-details summary:after{content:'＋';float:right;color:var(--gold)}
+            .tomz-psc .forecast-details[open] summary:after{content:'−'}
+            .tomz-psc .forecast-content{padding:0 12px 12px}
             .tomz-psc .photo-card h3{font-size:clamp(22px,3vw,30px);margin-bottom:5px}
             .tomz-psc .photo-coord{font-size:12px;color:var(--muted);margin-bottom:14px}
             .tomz-psc .photo-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;padding:12px 0}
@@ -242,6 +250,17 @@ if (!function_exists('tomz_psc_live_render')) {
                 ?>
                 <div class="vortex-wrap">
                   <span class="vortex-indicator <?php echo $e($pv_class); ?>"><?php echo $e($pv_status); ?></span>
+                  <?php
+                    $pv_analysis = is_array($data['polar_vortex']['analysis'] ?? null) ? $data['polar_vortex']['analysis'] : array();
+                    $edge_wind = $pv_analysis['vortex_edge_wind_p90_ms'] ?? null;
+                    $edge_lat = $pv_analysis['vortex_edge_equivalent_latitude_deg'] ?? null;
+                  ?>
+                  <?php if (is_numeric($edge_wind) || is_numeric($edge_lat)) : ?>
+                    <div class="vortex-live-data">
+                      <?php if (is_numeric($edge_wind)) : ?><span>Vind ved virvelkanten: <strong><?php echo $e(number_format_i18n((float)$edge_wind,1)); ?> m/s</strong></span><?php endif; ?>
+                      <?php if (is_numeric($edge_lat)) : ?><span>Virvelkant: <strong><?php echo $e(number_format_i18n((float)$edge_lat,1)); ?>°N</strong></span><?php endif; ?>
+                    </div>
+                  <?php endif; ?>
                 </div>
               </div>
 
@@ -280,12 +299,12 @@ if (!function_exists('tomz_psc_live_render')) {
                   <?php endif; ?>
                 </div>
                 <div class="photo-row">
-                  <strong>Observation I AFTEN</strong>
+                  <strong>Observationsvindue idag</strong>
                   <div class="photo-time"><?php echo $e($evening['label'] ?? 'Afventer beregning'); ?></div>
                   <div class="photo-date"><?php echo $e(isset($evening['date']) ? date_i18n('d.m.Y', strtotime($evening['date'])) : ''); ?></div>
                 </div>
                 <div class="photo-row">
-                  <strong>Observation I MORGEN TIDLIG</strong>
+                  <strong>Observationvindue imorgen tidlig</strong>
                   <div class="photo-time"><?php echo $e($morning['label'] ?? 'Afventer beregning'); ?></div>
                   <div class="photo-date"><?php echo $e(isset($morning['date']) ? date_i18n('d.m.Y', strtotime($morning['date'])) : ''); ?></div>
                 </div>
@@ -295,8 +314,9 @@ if (!function_exists('tomz_psc_live_render')) {
             <p class="note">Fotovinduer beregnet for hver GPS-position. Alle tider er lokal tid i København.</p>
           </div>
           </div>
-          <div class="section">
-            <h3>24-TIMERS PROGNOSE · KOLDESTE STRATOSFÆRETEMPERATUR</h3>
+          <details class="forecast-details">
+            <summary>24-TIMERS PROGNOSE · KOLDESTE STRATOSFÆRETEMPERATUR</summary>
+            <div class="forecast-content">
             <?php foreach ($locations as $key => $label) :
                 $forecast = $data['locations'][$key]['forecast'] ?? array();
             ?>
@@ -321,7 +341,8 @@ if (!function_exists('tomz_psc_live_render')) {
                 </tbody></table>
               </div>
             <?php endforeach; ?>
-          </div>
+            </div>
+          </details>
           <p class="note">Datakilde: Open-Meteo GFS. Prognosen er modelberegnet og ikke en direkte observation. Genereret: <?php echo $e($generated ? gmdate('d.m.Y H:i', $generated) . ' UTC' : 'ukendt'); ?><?php echo $age !== null ? ' · Dataalder: ' . $e($age) . ' min.' : ''; ?>. Temperaturklasser er operationelle tærskler. Beregnet PSC-potentiale er ikke en observation eller satellitbekræftelse. Luftfugtighed i den øvre stratosfære er usikker.</p>
         <?php endif; ?>
         </section>
