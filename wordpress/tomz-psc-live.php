@@ -50,6 +50,100 @@ if (!function_exists('tomz_psc_live_render')) {
             $allowed = array('red','orange','light-green','green','grey');
             return in_array($code, $allowed, true) ? $code : 'grey';
         };
+        $knmi_cloud = static function($lat, $lon, $cache_suffix) {
+            $cache_key = 'tomz_knmi_cloud_150km_' . $cache_suffix;
+            $cached = get_transient($cache_key);
+            if (is_array($cached)) { return $cached; }
+
+            if (!defined('TOMZ_KNMI_API_KEY') || !TOMZ_KNMI_API_KEY) {
+                return array('percent' => null, 'status' => 'KNMI-NØGLE MANGLER');
+            }
+
+            // 150 x 150 km square centred on the supplied GPS coordinate.
+            $half_lat = 75.0 / 111.32;
+            $half_lon = 75.0 / (111.32 * max(0.1, cos(deg2rad((float) $lat))));
+            $bbox = array(
+                (float) $lon - $half_lon,
+                (float) $lat - $half_lat,
+                (float) $lon + $half_lon,
+                (float) $lat + $half_lat
+            );
+            $endpoint = 'https://api.dataplatform.knmi.nl/wms/adaguc-server';
+            $url = add_query_arg(array(
+                'dataset' => 'mtg_cpp_products_1.0',
+                'service' => 'WCS',
+                'version' => '2.0.1',
+                'request' => 'GetCoverage',
+                'coverage' => 'cloud_area_fraction',
+                'format' => 'AAIGRID',
+                'crs' => 'EPSG:4326',
+                'bbox' => implode(',', $bbox),
+                'width' => 75,
+                'height' => 75,
+                'time' => 'current'
+            ), $endpoint);
+            $response = wp_remote_get($url, array(
+                'timeout' => 25,
+                'headers' => array(
+                    'Authorization' => TOMZ_KNMI_API_KEY,
+                    'Accept' => 'text/plain'
+                ),
+                'user-agent' => 'TOMZ-PSC-LIVE/1.1; ' . home_url('/')
+            ));
+            if (is_wp_error($response) || wp_remote_retrieve_response_code($response) !== 200) {
+                return array('percent' => null, 'status' => 'KNMI-DATA IKKE TILGÆNGELIGE');
+            }
+
+            $body = trim(wp_remote_retrieve_body($response));
+            $lines = preg_split('/\\r?\\n/', $body);
+            $header = array();
+            $data_start = 0;
+            foreach ($lines as $index => $line) {
+                $parts = preg_split('/\\s+/', trim($line));
+                if (count($parts) >= 2 && in_array(strtolower($parts[0]), array(
+                    'ncols','nrows','xllcorner','xllcenter','yllcorner','yllcenter','cellsize','nodata_value'
+                ), true)) {
+                    $header[strtolower($parts[0])] = (float) $parts[1];
+                    $data_start = $index + 1;
+                    if (isset($header['ncols'], $header['nrows'], $header['cellsize'], $header['nodata_value'])) {
+                        // Header is complete; subsequent lines are raster values.
+                        $data_start = $index + 1;
+                    }
+                }
+            }
+            if (empty($header['ncols']) || empty($header['nrows']) || !isset($header['nodata_value'])) {
+                return array('percent' => null, 'status' => 'KNMI-FORMAT UKENDT');
+            }
+
+            $valid = 0;
+            $cloudy = 0;
+            for ($i = $data_start, $total = count($lines); $i < $total; $i++) {
+                $tokens = preg_split('/\\s+/', trim($lines[$i]));
+                foreach ($tokens as $token) {
+                    if ($token === '' || !is_numeric($token)) { continue; }
+                    $value = (float) $token;
+                    if ($value === (float) $header['nodata_value']) { continue; }
+                    // KNMI cloud-mask flag encoding used by this layer: 0=clear, 1=cloudy.
+                    if ($value === 0.0 || $value === 1.0) {
+                        $valid++;
+                        if ($value === 1.0) { $cloudy++; }
+                    }
+                }
+            }
+            if ($valid < 10) {
+                return array('percent' => null, 'status' => 'FOR FÅ GYLDIGE KNMI-PIXELS');
+            }
+            $percent = round(($cloudy / $valid) * 100, 1);
+            $result = array(
+                'percent' => $percent,
+                'cloudy_pixels' => $cloudy,
+                'valid_pixels' => $valid,
+                'status' => 'OK',
+                'area_km' => 150
+            );
+            set_transient($cache_key, $result, 10 * MINUTE_IN_SECONDS);
+            return $result;
+        };
 
         ob_start();
         ?>
@@ -84,6 +178,17 @@ if (!function_exists('tomz_psc_live_render')) {
             .tomz-psc .photo-row strong{display:block;color:#fff;font-size:13px;margin-bottom:5px}
             .tomz-psc .photo-time{font-size:19px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
             .tomz-psc .photo-date{font-size:12px;color:var(--muted);margin-top:3px}
+            .tomz-psc .cloud-block{margin:14px 0 8px;padding:12px;background:#12171c;border:1px solid var(--line);border-radius:6px}
+            .tomz-psc .cloud-title{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+            .tomz-psc .cloud-percent{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.15;margin:5px 0 9px;font-variant-numeric:tabular-nums}
+            .tomz-psc .cloud-track{height:12px;border-radius:20px;background:#26313a;overflow:hidden}
+            .tomz-psc .cloud-fill{height:100%;border-radius:20px}
+            .tomz-psc .cloud-fill.good{background:#35c66b}
+            .tomz-psc .cloud-fill.bad{background:#e34c4c}
+            .tomz-psc .cloud-good{color:#65e69a}.tomz-psc .cloud-bad{color:#ff7777}
+            .tomz-psc .cloud-missing{font-size:13px;color:#ffd16b;font-weight:700}
+            .tomz-psc .cloud-caption{font-size:11px;color:var(--muted);margin-top:7px}
+
             .tomz-psc .section{margin-top:20px}.tomz-psc .forecast{width:100%;border-collapse:collapse;font-size:12px}
             .tomz-psc .forecast th,.tomz-psc .forecast td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
             .tomz-psc .forecast th{color:var(--muted);font-weight:600}.tomz-psc .pill{font-size:11px;border-radius:3px;padding:3px 6px;background:#343a40}
@@ -130,7 +235,7 @@ if (!function_exists('tomz_psc_live_render')) {
               <p class="meta">Is-overmætning i beregnede niveauer: <?php echo !empty($current['ice_supersaturation_detected']) ? $e(implode(', ', $current['ice_supersaturated_levels_hpa']) . ' hPa') : 'Ikke påvist'; ?></p>
               <p class="meta">Beregnet PSC Type II-potentiale: <strong><?php echo !empty($current['psc_type_ii_model_potential']) ? 'DANNELSESBETINGELSER OPFYLDT' : 'DANNELSESBETINGELSER IKKE OPFYLDT'; ?></strong></p>
               <div class="section">
-                <h3>POLARVIRVEL</h3>
+                <h3>POLAR VORTEX</h3>
                 <?php
                   $pv_status = (string) ($data['polar_vortex']['status'] ?? 'AFVENTER');
                   $pv_code = (string) ($data['polar_vortex']['status_code'] ?? 'pending');
@@ -157,6 +262,24 @@ if (!function_exists('tomz_psc_live_render')) {
               <section class="photo-place">
                 <h3><?php echo $e($photo_name); ?></h3>
                 <p class="photo-coord">GPS: <?php echo $e($coords['latitude'] ?? ($photo_key === 'gudbjerg' ? '55.153977' : '55.781502')); ?>, <?php echo $e($coords['longitude'] ?? ($photo_key === 'gudbjerg' ? '10.685859' : '12.166170')); ?></p>
+                <?php
+                  $cloud_lat = $photo_key === 'gudbjerg' ? 55.153977 : 55.781502;
+                  $cloud_lon = $photo_key === 'gudbjerg' ? 10.685859 : 12.166170;
+                  $cloud = $knmi_cloud($cloud_lat, $cloud_lon, $photo_key);
+                  $cloud_pct = $cloud['percent'] ?? null;
+                  $cloud_good = is_numeric($cloud_pct) && (float) $cloud_pct <= 40.0;
+                ?>
+                <div class="cloud-block">
+                  <div class="cloud-title">REGIONALT SKYDÆKKE · KNMI SATELLIT · 150 × 150 KM</div>
+                  <?php if (is_numeric($cloud_pct)) : ?>
+                    <div class="cloud-percent <?php echo $cloud_good ? 'cloud-good' : 'cloud-bad'; ?>"><?php echo $e(number_format_i18n((float) $cloud_pct, 1)); ?>%</div>
+                    <div class="cloud-track"><div class="cloud-fill <?php echo $cloud_good ? 'good' : 'bad'; ?>" style="width:<?php echo esc_attr((string) max(0,min(100,(float)$cloud_pct))); ?>%"></div></div>
+                    <div class="cloud-caption"><?php echo $cloud_good ? 'GODE SKYFORHOLD · 0–40%' : 'HØJT SKYDÆKKE · 41–100%'; ?> · <?php echo $e($cloud['valid_pixels'] ?? 0); ?> gyldige pixels</div>
+                  <?php else : ?>
+                    <div class="cloud-missing"><?php echo $e($cloud['status'] ?? 'KNMI-DATA AFVENTES'); ?></div>
+                    <div class="cloud-caption">Skydække vises først, når KNMI leverer gyldige satellitpixels.</div>
+                  <?php endif; ?>
+                </div>
                 <div class="photo-row">
                   <strong>I AFTEN · SOLEN FRA −1° TIL −6°</strong>
                   <div class="photo-time"><?php echo $e($evening['label'] ?? 'Afventer beregning'); ?></div>
