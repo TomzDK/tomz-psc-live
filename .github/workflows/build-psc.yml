@@ -48,6 +48,6 @@ jobs:
             echo "No forecast changes to commit."
           else
             git commit -m "Update PSC forecast data"
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push
           fi
