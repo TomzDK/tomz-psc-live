@@ -153,6 +153,16 @@ def main() -> int:
         "reason": "A validated hemispheric PV-gradient analysis is not implemented in this release."
     }
     result["warnings"] = errors
+    # Preserve the separately scheduled daily astronomy calculation when the
+    # regular 6-hour PSC forecast rebuilds the shared JSON document.
+    if OUT.exists():
+        try:
+            previous = json.loads(OUT.read_text(encoding="utf-8"))
+            for key in ("photo_windows", "photo_windows_updated_at"):
+                if key in previous:
+                    result[key] = previous[key]
+        except (OSError, json.JSONDecodeError):
+            pass
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote {OUT}")
