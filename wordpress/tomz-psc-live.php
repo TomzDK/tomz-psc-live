@@ -93,7 +93,9 @@ if (!function_exists('tomz_psc_live_render')) {
           ?>
             <article class="card">
               <h3><?php echo $e($label); ?> <span class="meta">· <?php echo $e(($loc['coordinates']['latitude'] ?? '') . '°N, ' . ($loc['coordinates']['longitude'] ?? '') . '°E'); ?></span></h3>
-              <div class="meta">LAVESTE TEMPERATUR I PROFILEN · AKTUELLE PROGNOSETIME</div>
+              <div class="meta">LAVESTE MODELTEMPERATUR I PROFILEN · NÆSTE PROGNOSETIME</div>
+              <p class="meta">Prognosetid: <?php echo $e(isset($current['time']) ? wp_date('d.m.Y H:i', strtotime($current['time'])) : '—'); ?> lokal tid</p>
+              <p class="meta">Temperaturbaseret klasse – ikke en bekræftet skyobservation</p>
               <div class="temp"><?php echo $e($fmt_temp($temp)); ?></div>
               <div class="status <?php echo esc_attr($code); ?>"><?php echo $e($status_label); ?></div>
               <div class="scale" aria-label="Temperaturskala fra minus 78 til minus 95 grader">
@@ -102,7 +104,7 @@ if (!function_exists('tomz_psc_live_render')) {
               <div class="scale-labels"><span>−78 °C</span><span>−85 °C</span><span>−90 °C</span><span>−95 °C</span></div>
               <p class="meta">Koldeste niveau: <?php echo $e(isset($current['coldest_pressure_hpa']) ? $current['coldest_pressure_hpa'] . ' hPa' : '—'); ?></p>
               <p class="meta">Is-overmætning i beregnede niveauer: <?php echo !empty($current['ice_supersaturation_detected']) ? $e(implode(', ', $current['ice_supersaturated_levels_hpa']) . ' hPa') : 'Ikke påvist'; ?></p>
-              <p class="meta">PSC Type II-modelpotentiale: <strong><?php echo !empty($current['psc_type_ii_model_potential']) ? 'INDIKERET' : 'IKKE INDIKERET'; ?></strong></p>
+              <p class="meta">Beregnet PSC Type II-potentiale: <strong><?php echo !empty($current['psc_type_ii_model_potential']) ? 'INDIKERET' : 'IKKE INDIKERET'; ?></strong></p>
               <div class="section">
                 <h3>POLARVIRVEL · GEOGRAFISK STATUS</h3>
                 <div class="vortex"><span>Danmark</span><strong><?php echo $e($data['polar_vortex']['denmark'] ?? 'ANALYSE AFVENTES'); ?></strong></div>
@@ -146,7 +148,7 @@ if (!function_exists('tomz_psc_live_render')) {
               </div>
             <?php endforeach; ?>
           </div>
-          <p class="note">Datakilde: Open-Meteo GFS. Genereret: <?php echo $e($generated ? gmdate('d.m.Y H:i', $generated) . ' UTC' : 'ukendt'); ?><?php echo $age !== null ? ' · Dataalder: ' . $e($age) . ' min.' : ''; ?>. Temperaturklasser er operationelle tærskler. Beregnet PSC-potentiale er ikke en observation eller satellitbekræftelse. Luftfugtighed i den øvre stratosfære er usikker.</p>
+          <p class="note">Datakilde: Open-Meteo GFS. Prognosen er modelberegnet og ikke en direkte observation. Genereret: <?php echo $e($generated ? gmdate('d.m.Y H:i', $generated) . ' UTC' : 'ukendt'); ?><?php echo $age !== null ? ' · Dataalder: ' . $e($age) . ' min.' : ''; ?>. Temperaturklasser er operationelle tærskler. Beregnet PSC-potentiale er ikke en observation eller satellitbekræftelse. Luftfugtighed i den øvre stratosfære er usikker.</p>
         <?php endif; ?>
         </section>
         <?php
