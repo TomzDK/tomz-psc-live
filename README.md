@@ -7,7 +7,8 @@ Data pipeline and WordPress display for a 24-hour upper-stratosphere forecast ov
 - Downloads hourly GFS forecast fields through the Open-Meteo GFS endpoint for one fixed reference point:
   - Denmark: 56.0°N, 10.0°E
   - Denmark: 59.0°N, 12.0°E
-- Evaluates the pressure levels documented by the Open-Meteo GFS endpoint in the upper stratosphere: 100, 70, 50 and 30 hPa. The endpoint documentation does not list 40, 20, 15 or 10 hPa.
+- PSC point profile: uses the pressure levels currently requested from the Open-Meteo GFS endpoint.
+- Polar vortex: separately uses NOAA GFS 0.25° global pressure-level temperature and wind at 10, 15, 20, 30, 40, 50, 70 and 100 hPa.
 - Calculates an ice-saturation indicator from model temperature and dew point using Murphy–Koop saturation vapour-pressure equations.
 - Publishes only the next 24 hours.
 - Preserves separate morning (06:00) and evening (18:00) observation snapshots.
@@ -17,7 +18,7 @@ Data pipeline and WordPress display for a 24-hour upper-stratosphere forecast ov
 
 This is a **model-derived PSC Type II potential indicator**, not satellite confirmation that nacreous clouds are physically present. GFS humidity and dew-point fields in the very dry upper stratosphere have substantial uncertainty. A model temperature threshold alone is not evidence of PSC formation. The dashboard therefore reports the thermodynamic estimate and its data quality separately.
 
-The polar-vortex location is deliberately returned as `ANALYSE AFVENTES` in this release. A defensible vortex-edge diagnosis requires a hemispheric 3-D wind/temperature analysis (for example Ertel potential vorticity on an isentropic surface and a validated vortex-edge algorithm). Two local forecast points cannot establish whether the vortex is over Denmark. The interface does not guess.
+The polar-vortex diagnosis is calculated separately from the PSC point forecast. The workflow downloads global Northern Hemisphere GFS temperature and wind fields at 10, 15, 20, 30, 40, 50, 70 and 100 hPa, calculates Ertel potential vorticity in pressure coordinates, interpolates PV and wind to the 450 K isentropic surface, and locates the vortex edge using a Nash et al. (1996)-style equivalent-latitude PV-gradient/wind criterion. Denmark is classified using the 450 K PV-equivalent-latitude at 56°N, 10°E relative to the diagnosed edge. Missing data, an absent 450 K crossing, or an indeterminate edge remains `ANALYSE AFVENTES`; the system never guesses. The result is a GFS model diagnosis, not an observation.
 
 ## Install
 
@@ -30,7 +31,7 @@ The PHP snippet reads the public JSON file from this repository. It caches the r
 
 ## Data source and attribution
 
-Forecast source: Open-Meteo GFS API, which provides global forecast model data. See https://open-meteo.com/en/docs/gfs-api. Follow the provider's current terms and attribution requirements before public deployment.
+Forecast sources: Open-Meteo GFS API for the PSC point forecast (https://open-meteo.com/en/docs/gfs-api) and NOAA/NCEP GFS 0.25° GRIB2 via NOMADS for the hemispheric polar-vortex analysis (https://nomads.ncep.noaa.gov/gribfilter.php?ds=gfs_0p25).
 
 ## Workflow cadence
 
