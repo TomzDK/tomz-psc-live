@@ -173,13 +173,13 @@ if (!function_exists('tomz_psc_live_render')) {
             .tomz-psc .vortex-wrap{text-align:left!important;padding:12px 0 4px!important}
             .tomz-psc .photo-card h3{font-size:clamp(22px,3vw,30px);margin-bottom:5px}
             .tomz-psc .photo-coord{font-size:12px;color:var(--muted);margin-bottom:14px}
-            .tomz-psc .photo-row{padding:12px 0}
-            .tomz-psc .photo-row strong{display:block;color:#fff;font-size:13px;margin-bottom:5px}
-            .tomz-psc .photo-time{font-size:19px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
-            .tomz-psc .photo-date{font-size:12px;color:var(--muted);margin-top:3px}
+            .tomz-psc .photo-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;padding:12px 0}
+            .tomz-psc .photo-row strong{display:inline;color:#fff;font-size:13px;margin:0}
+            .tomz-psc .photo-time{display:inline;font-size:16px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+            .tomz-psc .photo-date{display:inline;font-size:11px;color:var(--muted);margin:0}
             .tomz-psc .cloud-block{margin:14px 0 8px;padding:12px;background:#12171c;border:1px solid var(--line);border-radius:6px}
             .tomz-psc .cloud-title{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em}
-            .tomz-psc .cloud-percent{font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.15;margin:5px 0 9px;font-variant-numeric:tabular-nums}
+            .tomz-psc .cloud-percent{font-size:clamp(16px,1.8vw,21px);font-weight:800;line-height:1.15;margin:5px 0 9px;font-variant-numeric:tabular-nums}
             .tomz-psc .cloud-track{height:12px;border-radius:20px;background:#26313a;overflow:hidden}
             .tomz-psc .cloud-fill{height:100%;border-radius:20px}
             .tomz-psc .cloud-fill.good{background:#35c66b}
@@ -273,7 +273,7 @@ if (!function_exists('tomz_psc_live_render')) {
                   <?php if (is_numeric($cloud_pct)) : ?>
                     <div class="cloud-percent <?php echo $cloud_good ? 'cloud-good' : 'cloud-bad'; ?>"><?php echo $e(number_format_i18n((float) $cloud_pct, 1)); ?>%</div>
                     <div class="cloud-track"><div class="cloud-fill <?php echo $cloud_good ? 'good' : 'bad'; ?>" style="width:<?php echo esc_attr((string) max(0,min(100,(float)$cloud_pct))); ?>%"></div></div>
-                    <div class="cloud-caption <?php echo $cloud_good ? 'cloud-good' : 'cloud-bad'; ?>"><?php echo $cloud_good ? 'Fine observationsforhold (grøn) ved 0–40% skydække' : 'Dårlige observationsforhold (rød) ved 41–100% skydække'; ?></div>
+                    <div class="cloud-caption <?php echo $cloud_good ? 'cloud-good' : 'cloud-bad'; ?>"><?php echo $cloud_good ? 'Gode observationsforhold' : 'Dårlige observationsforhold - mange skyer'; ?></div>
                   <?php else : ?>
                     <div class="cloud-missing"><?php echo $e($cloud['status'] ?? 'KNMI-DATA AFVENTES'); ?></div>
                     <div class="cloud-caption">Skydække vises først, når KNMI leverer gyldige satellitpixels.</div>
