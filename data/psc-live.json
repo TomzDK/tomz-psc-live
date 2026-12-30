@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-30T13:21:45.744040+00:00",
+  "generated_at_utc": "2026-12-30T13:38:30.245909+00:00",
   "source": "Open-Meteo GFS",
   "source_url": "https://open-meteo.com/en/docs/gfs-api",
   "forecast_hours": 24,
@@ -1170,24 +1170,31 @@
     }
   },
   "polar_vortex": {
-    "denmark": "IKKE OVER DANMARK",
-    "status_code": "outside",
+    "status": "INAKTIV",
+    "status_code": "inactive",
     "analysis": {
-      "status": "IKKE OVER DANMARK",
-      "status_code": "outside",
+      "status": "INAKTIV",
+      "status_code": "inactive",
       "analysis_surface_k": 450.0,
       "method": "Nash et al. (1996) equivalent-latitude PV-gradient/wind criterion",
       "vortex_edge_equivalent_latitude_deg": 67.5,
       "vortex_edge_pv_pvu": 27.17,
       "vortex_edge_wind_p90_ms": 28.52,
       "nash_15_2_ms_reference_exceeded": true,
-      "denmark_reference": {
-        "latitude": 56.0,
-        "longitude": 10.0
+      "south_scandinavia_reference": {
+        "latitude": 59.0,
+        "longitude": 12.0
       },
-      "denmark_pv_pvu": 19.64,
-      "denmark_equivalent_latitude_deg": 46.83,
-      "denmark_vs_edge_equivalent_latitude_deg": -20.67,
+      "south_scandinavia_pv_pvu": 20.76,
+      "south_scandinavia_equivalent_latitude_deg": 51.8,
+      "south_scandinavia_vs_edge_equivalent_latitude_deg": -15.7,
+      "south_scandinavia_temperature_30hpa_c": -77.89,
+      "psc_temperature_threshold_c": -85.15,
+      "psc_conditions": {
+        "vortex_covers_reference_region": false,
+        "temperature_threshold_met": false,
+        "combined_indicator": "inactive"
+      },
       "vortex_centre": {
         "latitude": 87.09,
         "longitude": 117.09
@@ -1203,7 +1210,7 @@
         "download_bytes": 14862576
       },
       "valid_time_utc": "2026-12-30T12:00:00+00:00",
-      "computed_at_utc": "2026-12-30T13:21:48.065111+00:00",
+      "computed_at_utc": "2026-12-30T13:38:32.921725+00:00",
       "grid_spacing_deg": 0.5,
       "pressure_levels_hpa": [
         100.0,
