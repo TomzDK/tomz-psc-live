@@ -4,7 +4,7 @@
 Uses NOAA GFS 0.25-degree pressure-level T/U/V fields. This is a
 model-derived diagnosis, not a direct observation. The calculation fails
 closed: missing levels, no 450 K crossing, or no defensible PV-gradient
-edge yields ANALYSE AFVENTES rather than a guessed Denmark status.
+edge yields ANALYSE AFVENTES rather than a guessed regional PSC status.
 """
 from __future__ import annotations
 
@@ -26,8 +26,10 @@ JSON_PATH = ROOT / "data" / "psc-live.json"
 NOMADS_FILTER = "https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25.pl"
 PRESSURE_LEVELS_HPA = np.array([10, 15, 20, 30, 40, 50, 70, 100], dtype=float)
 THETA_TARGET_K = 450.0
-DENMARK_LAT = 56.0
-DENMARK_LON = 10.0
+SOUTH_SCANDINAVIA_LAT = 59.0
+SOUTH_SCANDINAVIA_LON = 12.0
+PSC_ICE_THRESHOLD_C = -85.15
+PSC_REFERENCE_LEVEL_HPA = 30.0
 EARTH_RADIUS_M = 6_371_000.0
 OMEGA = 7.292115e-5
 GRAVITY = 9.80665
@@ -311,26 +313,24 @@ def diagnose_edge(
             "15.2 m/s 450 K vortex onset/breakup reference in Nash et al. (1996); "
             "the vortex edge is not considered sufficiently established for a Denmark classification."
         )
-    denmark_i = int(np.argmin(np.abs(lat_deg - DENMARK_LAT)))
+    region_i = int(np.argmin(np.abs(lat_deg - SOUTH_SCANDINAVIA_LAT)))
     # Handle longitudes that may be represented as 0..360.
     lon_wrapped = np.mod(lon_deg, 360.0)
-    denmark_j = int(np.argmin(np.abs(((lon_wrapped - DENMARK_LON + 180.0) % 360.0) - 180.0)))
-    denmark_pv = float(pv_smooth[denmark_i, denmark_j])
-    denmark_eq_lat = float(eq_grid[denmark_i, denmark_j])
+    region_j = int(np.argmin(np.abs(((lon_wrapped - SOUTH_SCANDINAVIA_LON + 180.0) % 360.0) - 180.0)))
+    region_pv = float(pv_smooth[region_i, region_j])
+    region_eq_lat = float(eq_grid[region_i, region_j])
+    region_temp_c = float(temperature_30hpa_k[region_i, region_j] - 273.15)
 
-    delta = denmark_eq_lat - edge_lat
-    if not math.isfinite(denmark_eq_lat) or not math.isfinite(denmark_pv):
-        status = "ANALYSE AFVENTES"
+    delta = region_eq_lat - edge_lat
+    if not all(math.isfinite(x) for x in (region_eq_lat, region_pv, region_temp_c)):
+        status = "AFVENTER"
         code = "pending"
-    elif delta >= EDGE_BAND_DEG:
-        status = "AKTIV OVER DANMARK"
-        code = "inside"
-    elif delta > -EDGE_BAND_DEG:
-        status = "VORTEXKANTEN NÆR DANMARK"
-        code = "edge"
+    elif delta >= EDGE_BAND_DEG and region_temp_c <= PSC_ICE_THRESHOLD_C:
+        status = "AKTIV"
+        code = "active"
     else:
-        status = "IKKE OVER DANMARK"
-        code = "outside"
+        status = "INAKTIV"
+        code = "inactive"
 
     # PV-excess-weighted spherical centroid of the vortex interior.
     inside = valid & (eq_grid >= edge_lat)
@@ -360,10 +360,17 @@ def diagnose_edge(
         "vortex_edge_pv_pvu": round(edge_pv, 2),
         "vortex_edge_wind_p90_ms": round(edge_wind, 2),
         "nash_15_2_ms_reference_exceeded": True,
-        "denmark_reference": {"latitude": DENMARK_LAT, "longitude": DENMARK_LON},
-        "denmark_pv_pvu": round(denmark_pv, 2),
-        "denmark_equivalent_latitude_deg": round(denmark_eq_lat, 2),
-        "denmark_vs_edge_equivalent_latitude_deg": round(delta, 2),
+        "south_scandinavia_reference": {"latitude": SOUTH_SCANDINAVIA_LAT, "longitude": SOUTH_SCANDINAVIA_LON},
+        "south_scandinavia_pv_pvu": round(region_pv, 2),
+        "south_scandinavia_equivalent_latitude_deg": round(region_eq_lat, 2),
+        "south_scandinavia_vs_edge_equivalent_latitude_deg": round(delta, 2),
+        "south_scandinavia_temperature_30hpa_c": round(region_temp_c, 2),
+        "psc_temperature_threshold_c": PSC_ICE_THRESHOLD_C,
+        "psc_conditions": {
+            "vortex_covers_reference_region": bool(delta >= EDGE_BAND_DEG),
+            "temperature_threshold_met": bool(region_temp_c <= PSC_ICE_THRESHOLD_C),
+            "combined_indicator": code,
+        },
         "vortex_centre": (
             {"latitude": round(centre_lat, 2), "longitude": round(centre_lon, 2)}
             if centre_lat is not None else None
