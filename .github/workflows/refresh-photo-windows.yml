@@ -1,0 +1,37 @@
+name: Refresh photography twilight windows
+
+on:
+  schedule:
+    # GitHub cron is UTC: 07 UTC in winter and 06 UTC in summer equal 08:00 Copenhagen.
+    - cron: "0 6,7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: psc-forecast
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calculate 08:00 Copenhagen photography windows
+        run: python processor/update_photo_windows.py
+      - name: Commit updated windows
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/psc-live.json
+          if git diff --cached --quiet; then
+            echo "No update needed (not 08:00 Copenhagen)."
+          else
+            git commit -m "Update photography twilight windows"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
