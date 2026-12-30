@@ -19,7 +19,6 @@ TZ = ZoneInfo("Europe/Copenhagen")
 LEVELS = (100, 70, 50, 30)  # GFS API pressure levels documented for this endpoint
 LOCATIONS = {
     "denmark": {"label": "Danmark", "latitude": 56.0, "longitude": 10.0},
-    "south_scandinavia": {"label": "Sydskandinavien", "latitude": 59.0, "longitude": 12.0},
 }
 
 def saturation_vapour_pressure_water(t: float) -> float:
@@ -151,7 +150,6 @@ def main() -> int:
             }
     result["polar_vortex"] = {
         "denmark": "ANALYSE AFVENTES",
-        "south_scandinavia": "ANALYSE AFVENTES",
         "reason": "A validated hemispheric PV-gradient analysis is not implemented in this release."
     }
     result["warnings"] = errors
