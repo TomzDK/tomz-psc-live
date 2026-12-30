@@ -36,7 +36,7 @@ jobs:
       - name: Build 24-hour forecast
         run: python processor/build_data.py
 
-      - name: Diagnose polar vortex over Denmark
+      - name: Diagnose PSC-favourability over South Scandinavia
         run: python processor/polar_vortex.py
 
       - name: Commit forecast JSON
@@ -48,5 +48,6 @@ jobs:
             echo "No forecast changes to commit."
           else
             git commit -m "Update PSC forecast data"
+            git pull --rebase origin main
             git push
           fi
