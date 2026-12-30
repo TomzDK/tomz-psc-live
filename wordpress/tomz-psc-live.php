@@ -73,6 +73,10 @@ if (!function_exists('tomz_psc_live_render')) {
             .tomz-psc .meta{font-size:12px;color:var(--muted);margin:7px 0 0}
             .tomz-psc .vortex{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:13px}
             .tomz-psc .vortex strong{color:var(--gold);text-align:right}
+            .tomz-psc .vortex-indicator{display:inline-block;padding:8px 18px;border-radius:4px;font-weight:800;letter-spacing:.06em}
+            .tomz-psc .vortex-indicator.active{background:#173d29;color:#65e69a;border:1px solid #2c8a55}
+            .tomz-psc .vortex-indicator.inactive{background:#492323;color:#ff7777;border:1px solid #a84242}
+            .tomz-psc .vortex-indicator.pending{background:#493b1e;color:#ffd16b;border:1px solid #94712d}
             .tomz-psc .section{margin-top:20px}.tomz-psc .forecast{width:100%;border-collapse:collapse;font-size:12px}
             .tomz-psc .forecast th,.tomz-psc .forecast td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
             .tomz-psc .forecast th{color:var(--muted);font-weight:600}.tomz-psc .pill{font-size:11px;border-radius:3px;padding:3px 6px;background:#343a40}
@@ -119,18 +123,15 @@ if (!function_exists('tomz_psc_live_render')) {
               <p class="meta">Is-overmætning i beregnede niveauer: <?php echo !empty($current['ice_supersaturation_detected']) ? $e(implode(', ', $current['ice_supersaturated_levels_hpa']) . ' hPa') : 'Ikke påvist'; ?></p>
               <p class="meta">Beregnet PSC Type II-potentiale: <strong><?php echo !empty($current['psc_type_ii_model_potential']) ? 'DANNELSESBETINGELSER OPFYLDT' : 'DANNELSESBETINGELSER IKKE OPFYLDT'; ?></strong></p>
               <div class="section">
-                <h3>POLARVIRVEL · GEOGRAFISK STATUS</h3>
-                <div class="vortex"><span>Danmark</span><strong><?php echo $e($data['polar_vortex']['denmark'] ?? 'ANALYSE AFVENTES'); ?></strong></div>
-                <?php $pvdiag = is_array($data['polar_vortex']['analysis'] ?? null) ? $data['polar_vortex']['analysis'] : array(); ?>
-                <?php if ($pvdiag) : ?>
-                  <div class="vortex"><span>Analyseflade</span><strong><?php echo $e(($pvdiag['analysis_surface_k'] ?? '450') . ' K'); ?></strong></div>
-                  <div class="vortex"><span>Polarvirvlens kant</span><strong><?php echo $e(isset($pvdiag['vortex_edge_equivalent_latitude_deg']) ? $pvdiag['vortex_edge_equivalent_latitude_deg'] . '° ækv. breddegrad' : '—'); ?></strong></div>
-                  <div class="vortex"><span>Vind ved kanten (P90)</span><strong><?php echo $e(isset($pvdiag['vortex_edge_wind_p90_ms']) ? number_format_i18n((float)$pvdiag['vortex_edge_wind_p90_ms'], 1) . ' m/s' : '—'); ?></strong></div>
-                  <div class="vortex"><span>Danmarks PV-værdi</span><strong><?php echo $e(isset($pvdiag['denmark_pv_pvu']) ? $pvdiag['denmark_pv_pvu'] . ' PVU' : '—'); ?></strong></div>
-                  <p class="meta">Analyse efter Nash-metoden · <?php echo $e(isset($pvdiag['valid_time_utc']) ? gmdate('d.m.Y H:i', strtotime($pvdiag['valid_time_utc'])) . ' UTC' : 'gyldighedstidspunkt ukendt'); ?></p>
-                <?php elseif (!empty($data['polar_vortex']['reason'])) : ?>
-                  <p class="meta"><?php echo $e($data['polar_vortex']['reason']); ?></p>
-                <?php endif; ?>
+                <h3>POLARVIRVEL</h3>
+                <?php
+                  $pv_status = (string) ($data['polar_vortex']['status'] ?? 'AFVENTER');
+                  $pv_code = (string) ($data['polar_vortex']['status_code'] ?? 'pending');
+                  $pv_class = $pv_code === 'active' ? 'active' : ($pv_code === 'inactive' ? 'inactive' : 'pending');
+                ?>
+                <div style="text-align:center;padding:12px 0 4px">
+                  <span class="vortex-indicator <?php echo $e($pv_class); ?>"><?php echo $e($pv_status); ?></span>
+                </div>
               </div>
               <?php if ($obs) : ?>
                 <div class="section">
