@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-30T13:38:30.245909+00:00",
+  "generated_at_utc": "2026-12-30T13:43:22.095465+00:00",
   "source": "Open-Meteo GFS",
   "source_url": "https://open-meteo.com/en/docs/gfs-api",
   "forecast_hours": 24,
@@ -1210,7 +1210,7 @@
         "download_bytes": 14862576
       },
       "valid_time_utc": "2026-12-30T12:00:00+00:00",
-      "computed_at_utc": "2026-12-30T13:38:32.921725+00:00",
+      "computed_at_utc": "2026-12-30T13:43:24.374990+00:00",
       "grid_spacing_deg": 0.5,
       "pressure_levels_hpa": [
         100.0,
