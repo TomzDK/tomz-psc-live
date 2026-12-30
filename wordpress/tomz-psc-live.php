@@ -77,6 +77,13 @@ if (!function_exists('tomz_psc_live_render')) {
             .tomz-psc .vortex-indicator.active{background:#173d29;color:#65e69a;border:1px solid #2c8a55}
             .tomz-psc .vortex-indicator.inactive{background:#492323;color:#ff7777;border:1px solid #a84242}
             .tomz-psc .vortex-indicator.pending{background:#493b1e;color:#ffd16b;border:1px solid #94712d}
+            .tomz-psc .vortex-wrap{text-align:left!important;padding:12px 0 4px!important}
+            .tomz-psc .photo-card h3{font-size:clamp(22px,3vw,30px);margin-bottom:5px}
+            .tomz-psc .photo-coord{font-size:12px;color:var(--muted);margin-bottom:14px}
+            .tomz-psc .photo-row{padding:12px 0;border-top:1px solid var(--line)}
+            .tomz-psc .photo-row strong{display:block;color:#fff;font-size:13px;margin-bottom:5px}
+            .tomz-psc .photo-time{font-size:19px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+            .tomz-psc .photo-date{font-size:12px;color:var(--muted);margin-top:3px}
             .tomz-psc .section{margin-top:20px}.tomz-psc .forecast{width:100%;border-collapse:collapse;font-size:12px}
             .tomz-psc .forecast th,.tomz-psc .forecast td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
             .tomz-psc .forecast th{color:var(--muted);font-weight:600}.tomz-psc .pill{font-size:11px;border-radius:3px;padding:3px 6px;background:#343a40}
@@ -129,20 +136,42 @@ if (!function_exists('tomz_psc_live_render')) {
                   $pv_code = (string) ($data['polar_vortex']['status_code'] ?? 'pending');
                   $pv_class = $pv_code === 'active' ? 'active' : ($pv_code === 'inactive' ? 'inactive' : 'pending');
                 ?>
-                <div style="text-align:center;padding:12px 0 4px">
+                <div class="vortex-wrap">
                   <span class="vortex-indicator <?php echo $e($pv_class); ?>"><?php echo $e($pv_status); ?></span>
                 </div>
               </div>
-              <?php if ($obs) : ?>
-                <div class="section">
-                  <h3>OBSERVATIONSTIDSPUNKTER</h3>
-                  <?php foreach ($obs as $o) : ?>
-                    <div class="vortex"><span><?php echo $e($fmt_local_time($o['time'])); ?></span><strong><?php echo $e($fmt_temp($o['coldest_temperature_c'] ?? null)); ?></strong></div>
-                  <?php endforeach; ?>
-                </div>
-              <?php endif; ?>
+
             </article>
           <?php endforeach; ?>
+          </div>
+          <div class="card photo-card">
+            <?php
+              $photo_places = array('gudbjerg' => 'Gudbjerg', 'olstykke' => 'Ølstykke');
+              $photo_data = is_array($data['photo_windows'] ?? null) ? $data['photo_windows'] : array();
+            ?>
+            <?php foreach ($photo_places as $photo_key => $photo_name) :
+                $place = $photo_data[$photo_key] ?? array();
+                $coords = $place['coordinates'] ?? array();
+                $evening = $place['evening'] ?? array();
+                $morning = $place['morning'] ?? array();
+            ?>
+              <section class="photo-place">
+                <h3><?php echo $e($photo_name); ?></h3>
+                <p class="photo-coord">GPS: <?php echo $e($coords['latitude'] ?? '55.153977'); ?>, <?php echo $e($coords['longitude'] ?? '10.685859'); ?></p>
+                <div class="photo-row">
+                  <strong>I AFTEN · SOLEN FRA −1° TIL −6°</strong>
+                  <div class="photo-time"><?php echo $e($evening['label'] ?? 'Afventer beregning'); ?></div>
+                  <div class="photo-date"><?php echo $e(isset($evening['date']) ? date_i18n('d.m.Y', strtotime($evening['date'])) : ''); ?></div>
+                </div>
+                <div class="photo-row">
+                  <strong>I MORGEN TIDLIG · SOLEN FRA −6° TIL −1°</strong>
+                  <div class="photo-time"><?php echo $e($morning['label'] ?? 'Afventer beregning'); ?></div>
+                  <div class="photo-date"><?php echo $e(isset($morning['date']) ? date_i18n('d.m.Y', strtotime($morning['date'])) : ''); ?></div>
+                </div>
+              </section>
+              <?php if ($photo_key === 'gudbjerg') : ?><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><?php endif; ?>
+            <?php endforeach; ?>
+            <p class="note">Fotovinduer beregnet for hver GPS-position. Alle tider er lokal tid i København.</p>
           </div>
           <div class="section">
             <h3>24-TIMERS PROGNOSE · KOLDESTE STRATOSFÆRETEMPERATUR</h3>
