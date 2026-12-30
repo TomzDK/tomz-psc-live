@@ -257,7 +257,10 @@ if (!function_exists('tomz_psc_live_render')) {
                   ?>
                   <?php if (is_numeric($edge_wind) || is_numeric($edge_lat)) : ?>
                     <div class="vortex-live-data">
-                      <?php if (is_numeric($edge_wind)) : ?><span>Vind ved virvelkanten: <strong><?php echo $e(number_format_i18n((float)$edge_wind,1)); ?> m/s</strong></span><?php endif; ?>
+                      <?php if (is_numeric($edge_wind)) :
+                        $wind_speed = (float) $edge_wind;
+                        $wind_strength = $wind_speed < 15 ? 'SVAG' : ($wind_speed < 25 ? 'MODERAT' : ($wind_speed <= 40 ? 'KRAFTIG' : 'MEGET KRAFTIG'));
+                      ?><span>Vind ved virvelkanten: <strong><?php echo $e(number_format_i18n($wind_speed,1)); ?> m/s · <?php echo $e($wind_strength); ?></strong></span><?php endif; ?>
                       <?php if (is_numeric($edge_lat)) : ?><span>Virvelkant: <strong><?php echo $e(number_format_i18n((float)$edge_lat,1)); ?>°N</strong></span><?php endif; ?>
                     </div>
                   <?php endif; ?>
@@ -311,7 +314,7 @@ if (!function_exists('tomz_psc_live_render')) {
               </section>
               <?php if ($photo_key === 'gudbjerg') : ?><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><?php endif; ?>
             <?php endforeach; ?>
-            <p class="note">Fotovinduer beregnet for hver GPS-position. Alle tider er lokal tid i København.</p>
+            <p class="note">Fotovinduer beregnet for hver GPS-position</p>
           </div>
           </div>
           <details class="forecast-details">
