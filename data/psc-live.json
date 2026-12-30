@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-30T12:06:06.437774+00:00",
+  "generated_at_utc": "2026-12-30T13:20:23.022395+00:00",
   "source": "Open-Meteo GFS",
   "source_url": "https://open-meteo.com/en/docs/gfs-api",
   "forecast_hours": 24,
@@ -20,50 +20,6 @@
         "longitude": 10.0
       },
       "forecast": [
-        {
-          "time": "2026-12-30T13:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 100,
-              "temperature_c": -59.5,
-              "relative_humidity_model_pct": 3.0,
-              "relative_humidity_ice_pct": 5.2,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 70,
-              "temperature_c": -65.0,
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.1,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "temperature_c": -71.0,
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.7,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "temperature_c": -77.0,
-              "relative_humidity_model_pct": 9.0,
-              "relative_humidity_ice_pct": 17.1,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -77.0,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "not_active",
-            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        },
         {
           "time": "2026-12-30T14:00:00",
           "profile": [
@@ -1075,6 +1031,50 @@
           "ice_supersaturated_levels_hpa": [],
           "psc_type_ii_model_potential": false,
           "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T13:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -67.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -74.0,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 16.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -74.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
         }
       ],
       "observations": [
@@ -1170,8 +1170,53 @@
     }
   },
   "polar_vortex": {
-    "denmark": "ANALYSE AFVENTES",
-    "reason": "A validated hemispheric PV-gradient analysis is not implemented in this release."
+    "denmark": "IKKE OVER DANMARK",
+    "status_code": "outside",
+    "analysis": {
+      "status": "IKKE OVER DANMARK",
+      "status_code": "outside",
+      "analysis_surface_k": 450.0,
+      "method": "Nash et al. (1996) equivalent-latitude PV-gradient/wind criterion",
+      "vortex_edge_equivalent_latitude_deg": 67.5,
+      "vortex_edge_pv_pvu": 27.17,
+      "vortex_edge_wind_p90_ms": 28.52,
+      "nash_15_2_ms_reference_exceeded": true,
+      "denmark_reference": {
+        "latitude": 56.0,
+        "longitude": 10.0
+      },
+      "denmark_pv_pvu": 19.64,
+      "denmark_equivalent_latitude_deg": 46.83,
+      "denmark_vs_edge_equivalent_latitude_deg": -20.67,
+      "vortex_centre": {
+        "latitude": 87.09,
+        "longitude": 117.09
+      },
+      "quality": "model_diagnosis",
+      "note": "Geografisk placering er klassificeret ved PV på 450 K ved referencepunktet 56°N, 10°E. Det er en modeldiagnose, ikke en direkte observation.",
+      "source_data": {
+        "source": "NOAA GFS 0.25 degree",
+        "filename": "gfs.t06z.pgrb2.0p25.f006",
+        "cycle_utc": "2026-12-30T06:00:00+00:00",
+        "forecast_hour": 6,
+        "valid_time_utc": "2026-12-30T12:00:00+00:00",
+        "download_bytes": 14862576
+      },
+      "valid_time_utc": "2026-12-30T12:00:00+00:00",
+      "computed_at_utc": "2026-12-30T13:20:25.439404+00:00",
+      "grid_spacing_deg": 0.5,
+      "pressure_levels_hpa": [
+        100.0,
+        70.0,
+        50.0,
+        40.0,
+        30.0,
+        20.0,
+        15.0,
+        10.0
+      ]
+    },
+    "reason": "Status is based on a hemispheric 450 K Ertel-PV vortex-edge diagnosis."
   },
   "warnings": []
 }
