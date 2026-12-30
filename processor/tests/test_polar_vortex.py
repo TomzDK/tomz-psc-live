@@ -39,7 +39,9 @@ class PolarVortexTests(unittest.TestCase):
         lat2d = np.broadcast_to(lat[:, None], (len(lat), len(lon)))
         pv = lat2d.copy()
         eq, valid, area = polar_vortex.equivalent_latitude_grid(pv, lat, lon)
-        self.assertGreater(eq[lat >= 70.0].mean(), eq[lat <= 40.0].mean())
+        high_lat = np.broadcast_to((lat[:, None] >= 70.0), eq.shape) & valid
+        low_lat = np.broadcast_to((lat[:, None] <= 40.0), eq.shape) & valid
+        self.assertGreater(np.nanmean(eq[high_lat]), np.nanmean(eq[low_lat]))
         self.assertTrue(np.isfinite(area[valid]).all())
 
 
