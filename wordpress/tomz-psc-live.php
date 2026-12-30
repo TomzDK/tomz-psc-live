@@ -67,7 +67,7 @@ if (!function_exists('tomz_psc_live_render')) {
             @media(max-width:680px){.tomz-psc .grid{grid-template-columns:1fr}.tomz-psc .card{padding:15px}.tomz-psc .forecast{font-size:11px}}
           </style>
           <h2>POLARE STRATOSFÆRISKE SKYER · LIVE</h2>
-          <p class="sub">PSC TYPE II · 24-TIMERS MODELPROGNOSE · DANMARK OG SYDSKANDINAVIEN</p>
+          <p class="sub">PSC TYPE II · 24-TIMERS MODELPROGNOSE · DANMARK</p>
         <?php if (!is_array($data)) : ?>
           <div class="error">Live-data kan ikke hentes lige nu. Prøv igen senere. Data opdateres automatisk, når prognosekørslen er gennemført.</div>
         <?php else : ?>
@@ -75,8 +75,7 @@ if (!function_exists('tomz_psc_live_render')) {
           $generated = isset($data['generated_at_utc']) ? strtotime($data['generated_at_utc']) : false;
           $age = $generated ? max(0, (int) floor((time() - $generated) / 60)) : null;
           $locations = array(
-              'denmark' => 'Danmark',
-              'south_scandinavia' => 'Sydskandinavien'
+              'denmark' => 'Danmark'
           );
           ?>
           <div class="grid">
@@ -108,7 +107,6 @@ if (!function_exists('tomz_psc_live_render')) {
               <div class="section">
                 <h3>POLARVIRVEL · GEOGRAFISK STATUS</h3>
                 <div class="vortex"><span>Danmark</span><strong><?php echo $e($data['polar_vortex']['denmark'] ?? 'ANALYSE AFVENTES'); ?></strong></div>
-                <div class="vortex"><span>Sydskandinavien</span><strong><?php echo $e($data['polar_vortex']['south_scandinavia'] ?? 'ANALYSE AFVENTES'); ?></strong></div>
               </div>
               <?php if ($obs) : ?>
                 <div class="section">
