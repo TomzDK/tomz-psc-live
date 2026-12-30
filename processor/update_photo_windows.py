@@ -45,9 +45,12 @@ def crossing(day, lat, lon, target, direction):
 
 def make_window(day, place, morning):
     lat, lon = place["latitude"], place["longitude"]
-    a, b = ((-6.0, -1.0, "up") if morning else (-1.0, -6.0, "down"))
-    start = crossing(day, lat, lon, a, b if morning else "down")
-    end = crossing(day, lat, lon, b, "up" if morning else "down")
+    if morning:
+        start = crossing(day, lat, lon, -6.0, "up")
+        end = crossing(day, lat, lon, -1.0, "up")
+    else:
+        start = crossing(day, lat, lon, -1.0, "down")
+        end = crossing(day, lat, lon, -6.0, "down")
     if not start or not end:
         return {"date": day.isoformat(), "start": None, "end": None,
                 "label": "Intet beregneligt fotovindue denne dato"}
