@@ -6,7 +6,6 @@ Data pipeline and WordPress display for a 24-hour upper-stratosphere forecast ov
 
 - Downloads hourly GFS forecast fields through the Open-Meteo GFS endpoint for one fixed reference point:
   - Denmark: 56.0°N, 10.0°E
-  - Denmark: 59.0°N, 12.0°E
 - PSC point profile: uses the pressure levels currently requested from the Open-Meteo GFS endpoint.
 - Polar vortex: separately uses NOAA GFS 0.25° global pressure-level temperature and wind at 10, 15, 20, 30, 40, 50, 70 and 100 hPa.
 - Calculates an ice-saturation indicator from model temperature and dew point using Murphy–Koop saturation vapour-pressure equations.
