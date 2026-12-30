@@ -146,7 +146,7 @@ if (!function_exists('tomz_psc_live_render')) {
               </div>
             <?php endforeach; ?>
           </div>
-          <p class="note">Datakilde: Open-Meteo GFS. Genereret: <?php echo $e($generated ? wp_date('d.m.Y H:i', $generated) . ' UTC' : 'ukendt'); ?><?php echo $age !== null ? ' · Dataalder: ' . $e($age) . ' min.' : ''; ?>. Temperaturklasser er operationelle tærskler. Beregnet PSC-potentiale er ikke en observation eller satellitbekræftelse. Luftfugtighed i den øvre stratosfære er usikker.</p>
+          <p class="note">Datakilde: Open-Meteo GFS. Genereret: <?php echo $e($generated ? gmdate('d.m.Y H:i', $generated) . ' UTC' : 'ukendt'); ?><?php echo $age !== null ? ' · Dataalder: ' . $e($age) . ' min.' : ''; ?>. Temperaturklasser er operationelle tærskler. Beregnet PSC-potentiale er ikke en observation eller satellitbekræftelse. Luftfugtighed i den øvre stratosfære er usikker.</p>
         <?php endif; ?>
         </section>
         <?php
