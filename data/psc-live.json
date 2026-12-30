@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-30T21:08:03.999644+00:00",
+  "generated_at_utc": "2026-12-30T22:00:20.828094+00:00",
   "source": "Open-Meteo GFS",
   "source_url": "https://open-meteo.com/en/docs/gfs-api",
   "forecast_hours": 24,
@@ -20,50 +20,6 @@
         "longitude": 10.0
       },
       "forecast": [
-        {
-          "time": "2026-12-30T22:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 100,
-              "temperature_c": -62.0,
-              "relative_humidity_model_pct": 3.0,
-              "relative_humidity_ice_pct": 5.2,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 70,
-              "temperature_c": -66.5,
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.2,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "temperature_c": -72.0,
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "temperature_c": -76.0,
-              "relative_humidity_model_pct": 13.0,
-              "relative_humidity_ice_pct": 24.6,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -76.0,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "not_active",
-            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        },
         {
           "time": "2026-12-30T23:00:00",
           "profile": [
@@ -1075,6 +1031,50 @@
           "ice_supersaturated_levels_hpa": [],
           "psc_type_ii_model_potential": false,
           "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T22:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -73.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.5,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -73.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
         }
       ],
       "observations": [
@@ -1170,11 +1170,60 @@
     }
   },
   "polar_vortex": {
-    "status": "AFVENTER",
-    "status_code": "pending",
-    "reason": "HTTPError: 404 Client Error: Not Found for url: https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25.pl?file=gfs.t18z.pgrb2.0p25.f003&var_TMP=on&var_UGRD=on&var_VGRD=on&subregion=&leftlon=0&rightlon=359.75&toplat=89&bottomlat=20&dir=%2Fgfs.20261230%2F18%2Fatmos&lev_10_mb=on&lev_15_mb=on&lev_20_mb=on&lev_30_mb=on&lev_40_mb=on&lev_50_mb=on&lev_70_mb=on&lev_100_mb=on",
-    "method": "Nash et al. (1996), 450 K Ertel-PV analysis",
-    "computed_at_utc": "2026-12-30T21:08:05.143898+00:00"
+    "status": "INAKTIV",
+    "status_code": "inactive",
+    "analysis": {
+      "status": "INAKTIV",
+      "status_code": "inactive",
+      "analysis_surface_k": 450.0,
+      "method": "Nash et al. (1996) equivalent-latitude PV-gradient/wind criterion",
+      "vortex_edge_equivalent_latitude_deg": 68.5,
+      "vortex_edge_pv_pvu": 28.04,
+      "vortex_edge_wind_p90_ms": 30.26,
+      "nash_15_2_ms_reference_exceeded": true,
+      "south_scandinavia_reference": {
+        "latitude": 59.0,
+        "longitude": 12.0
+      },
+      "south_scandinavia_pv_pvu": 22.82,
+      "south_scandinavia_equivalent_latitude_deg": 59.04,
+      "south_scandinavia_vs_edge_equivalent_latitude_deg": -9.46,
+      "south_scandinavia_temperature_30hpa_c": -77.3,
+      "psc_temperature_threshold_c": -85.15,
+      "psc_conditions": {
+        "vortex_covers_reference_region": false,
+        "temperature_threshold_met": false,
+        "combined_indicator": "inactive"
+      },
+      "vortex_centre": {
+        "latitude": 88.04,
+        "longitude": 122.04
+      },
+      "quality": "model_diagnosis",
+      "note": "Geografisk placering er klassificeret ved PV på 450 K ved referencepunktet 56°N, 10°E. Det er en modeldiagnose, ikke en direkte observation.",
+      "source_data": {
+        "source": "NOAA GFS 0.25 degree",
+        "filename": "gfs.t18z.pgrb2.0p25.f003",
+        "cycle_utc": "2026-12-30T18:00:00+00:00",
+        "forecast_hour": 3,
+        "valid_time_utc": "2026-12-30T21:00:00+00:00",
+        "download_bytes": 15261456
+      },
+      "valid_time_utc": "2026-12-30T21:00:00+00:00",
+      "computed_at_utc": "2026-12-30T22:00:24.670434+00:00",
+      "grid_spacing_deg": 0.5,
+      "pressure_levels_hpa": [
+        100.0,
+        70.0,
+        50.0,
+        40.0,
+        30.0,
+        20.0,
+        15.0,
+        10.0
+      ]
+    },
+    "reason": "Status is based on a hemispheric 450 K Ertel-PV vortex-edge diagnosis."
   },
   "warnings": [],
   "photo_windows": {
