@@ -143,7 +143,6 @@ if (!function_exists('tomz_psc_live_render')) {
 
             </article>
           <?php endforeach; ?>
-          </div>
           <div class="card photo-card">
             <?php
               $photo_places = array('gudbjerg' => 'Gudbjerg', 'olstykke' => 'Ølstykke');
@@ -172,6 +171,7 @@ if (!function_exists('tomz_psc_live_render')) {
               <?php if ($photo_key === 'gudbjerg') : ?><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><?php endif; ?>
             <?php endforeach; ?>
             <p class="note">Fotovinduer beregnet for hver GPS-position. Alle tider er lokal tid i København.</p>
+          </div>
           </div>
           <div class="section">
             <h3>24-TIMERS PROGNOSE · KOLDESTE STRATOSFÆRETEMPERATUR</h3>
