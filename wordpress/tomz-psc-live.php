@@ -32,6 +32,20 @@ if (!function_exists('tomz_psc_live_render')) {
         $fmt_temp = static function($value) {
             return is_numeric($value) ? number_format_i18n((float) $value, 1) . ' °C' : '—';
         };
+        // GFS API timestamps are already Copenhagen local wall-clock times
+        // (timezone=Europe/Copenhagen), so do not convert them from UTC again.
+        $fmt_local_time = static function($value, $format = 'd.m.Y H:i') {
+            if (!is_string($value) || $value === '') { return '—'; }
+            $dt = DateTimeImmutable::createFromFormat(
+                '!Y-m-d\\TH:i:s',
+                $value,
+                new DateTimeZone('Europe/Copenhagen')
+            );
+            if (!$dt) {
+                $dt = new DateTimeImmutable($value, new DateTimeZone('Europe/Copenhagen'));
+            }
+            return $dt->format($format);
+        };
         $class_for = static function($code) {
             $allowed = array('red','orange','light-green','green','grey');
             return in_array($code, $allowed, true) ? $code : 'grey';
@@ -93,7 +107,7 @@ if (!function_exists('tomz_psc_live_render')) {
             <article class="card">
               <h3><?php echo $e($label); ?> <span class="meta">· <?php echo $e(($loc['coordinates']['latitude'] ?? '') . '°N, ' . ($loc['coordinates']['longitude'] ?? '') . '°E'); ?></span></h3>
               <div class="meta">LAVESTE MODELTEMPERATUR I PROFILEN · NÆSTE PROGNOSETIME</div>
-              <p class="meta">Prognosetid: <?php echo $e(isset($current['time']) ? wp_date('d.m.Y H:i', strtotime($current['time'])) : '—'); ?> lokal tid</p>
+              <p class="meta">Prognosetid: <?php echo $e(isset($current['time']) ? $fmt_local_time($current['time']) : '—'); ?> lokal tid</p>
               <p class="meta">Temperaturbaseret klasse – ikke en bekræftet skyobservation</p>
               <div class="temp"><?php echo $e($fmt_temp($temp)); ?></div>
               <div class="status <?php echo esc_attr($code); ?>"><?php echo $e($status_label); ?></div>
@@ -112,7 +126,7 @@ if (!function_exists('tomz_psc_live_render')) {
                 <div class="section">
                   <h3>OBSERVATIONSTIDSPUNKTER</h3>
                   <?php foreach ($obs as $o) : ?>
-                    <div class="vortex"><span><?php echo $e(wp_date('d.m.Y H:i', strtotime($o['time']))); ?></span><strong><?php echo $e($fmt_temp($o['coldest_temperature_c'] ?? null)); ?></strong></div>
+                    <div class="vortex"><span><?php echo $e($fmt_local_time($o['time'])); ?></span><strong><?php echo $e($fmt_temp($o['coldest_temperature_c'] ?? null)); ?></strong></div>
                   <?php endforeach; ?>
                 </div>
               <?php endif; ?>
@@ -135,7 +149,7 @@ if (!function_exists('tomz_psc_live_render')) {
                     $max_rh = $rh_values ? max($rh_values) : null;
                 ?>
                   <tr>
-                    <td><?php echo $e(wp_date('H:i', strtotime($f['time']))); ?></td>
+                    <td><?php echo $e($fmt_local_time($f['time'], 'H:i')); ?></td>
                     <td><?php echo $e($fmt_temp($f['coldest_temperature_c'] ?? null)); ?></td>
                     <td><?php echo $e(isset($f['coldest_pressure_hpa']) ? $f['coldest_pressure_hpa'] . ' hPa' : '—'); ?></td>
                     <td><?php echo $e(is_numeric($max_rh) ? number_format_i18n($max_rh, 0) . '%' : '—'); ?></td>
