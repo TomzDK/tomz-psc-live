@@ -121,6 +121,14 @@ if (!function_exists('tomz_psc_live_render')) {
               <div class="section">
                 <h3>POLARVIRVEL · GEOGRAFISK STATUS</h3>
                 <div class="vortex"><span>Danmark</span><strong><?php echo $e($data['polar_vortex']['denmark'] ?? 'ANALYSE AFVENTES'); ?></strong></div>
+                <?php $pvdiag = is_array($data['polar_vortex']['analysis'] ?? null) ? $data['polar_vortex']['analysis'] : array(); ?>
+                <?php if ($pvdiag) : ?>
+                  <div class="vortex"><span>Analyseflade</span><strong><?php echo $e(($pvdiag['analysis_surface_k'] ?? '450') . ' K'); ?></strong></div>
+                  <div class="vortex"><span>Polarvirvlens kant</span><strong><?php echo $e(isset($pvdiag['vortex_edge_equivalent_latitude_deg']) ? $pvdiag['vortex_edge_equivalent_latitude_deg'] . '° ækv. breddegrad' : '—'); ?></strong></div>
+                  <div class="vortex"><span>Vind ved kanten</span><strong><?php echo $e(isset($pvdiag['vortex_edge_mean_wind_ms']) ? number_format_i18n((float)$pvdiag['vortex_edge_mean_wind_ms'], 1) . ' m/s' : '—'); ?></strong></div>
+                  <div class="vortex"><span>Danmarks PV-værdi</span><strong><?php echo $e(isset($pvdiag['denmark_pv_pvu']) ? $pvdiag['denmark_pv_pvu'] . ' PVU' : '—'); ?></strong></div>
+                  <p class="meta">Analyse efter Nash-metoden · <?php echo $e(isset($pvdiag['valid_time_utc']) ? gmdate('d.m.Y H:i', strtotime($pvdiag['valid_time_utc'])) . ' UTC' : 'gyldighedstidspunkt ukendt'); ?></p>
+                <?php endif; ?>
               </div>
               <?php if ($obs) : ?>
                 <div class="section">
