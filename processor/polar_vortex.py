@@ -257,6 +257,7 @@ def diagnose_edge(
     wind_450: np.ndarray,
     lat_deg: np.ndarray,
     lon_deg: np.ndarray,
+    temperature_30hpa_k: np.ndarray,
 ) -> dict:
     """Find the Nash-style PV-gradient/wind maximum in equivalent latitude."""
     # Smooth small-scale filaments before identifying the large-scale vortex edge.
@@ -387,7 +388,9 @@ def run_analysis() -> dict:
         u_450 = interpolate_to_theta(u, theta_3d, THETA_TARGET_K)
         v_450 = interpolate_to_theta(v, theta_3d, THETA_TARGET_K)
         wind_450 = np.hypot(u_450, v_450)
-        diagnosis = diagnose_edge(pv_450, wind_450, lat, lon)
+        temp_30_index = int(np.argmin(np.abs(p - PSC_REFERENCE_LEVEL_HPA)))
+        temperature_30hpa_k = t[temp_30_index, :, :]
+        diagnosis = diagnose_edge(pv_450, wind_450, lat, lon, temperature_30hpa_k)
         diagnosis["source_data"] = source
         diagnosis["valid_time_utc"] = valid_time.isoformat()
         diagnosis["computed_at_utc"] = datetime.now(timezone.utc).isoformat()
@@ -401,7 +404,7 @@ def main() -> int:
     try:
         diagnosis = run_analysis()
         data["polar_vortex"] = {
-            "denmark": diagnosis["status"],
+            "status": diagnosis["status"],
             "status_code": diagnosis["status_code"],
             "analysis": diagnosis,
             "reason": "Status is based on a hemispheric 450 K Ertel-PV vortex-edge diagnosis."
@@ -409,7 +412,7 @@ def main() -> int:
         print(json.dumps(diagnosis, ensure_ascii=False, indent=2))
     except Exception as exc:
         data["polar_vortex"] = {
-            "denmark": "ANALYSE AFVENTES",
+            "status": "AFVENTER",
             "status_code": "pending",
             "reason": f"{type(exc).__name__}: {exc}",
             "method": "Nash et al. (1996), 450 K Ertel-PV analysis",
