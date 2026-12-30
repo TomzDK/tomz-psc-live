@@ -1,0 +1,2334 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-30T11:27:36.982556+00:00",
+  "source": "Open-Meteo GFS",
+  "source_url": "https://open-meteo.com/en/docs/gfs-api",
+  "forecast_hours": 24,
+  "pressure_levels_hpa": [
+    100,
+    70,
+    50,
+    30
+  ],
+  "scientific_note": "Model-derived potential only; not satellite confirmation. Upper-stratospheric humidity is uncertain. RH over ice is estimated by converting model RH assumed relative to liquid water using Murphy-Koop saturation vapour pressures.",
+  "locations": {
+    "denmark": {
+      "key": "denmark",
+      "label": "Danmark",
+      "coordinates": {
+        "latitude": 56.0,
+        "longitude": 10.0
+      },
+      "forecast": [
+        {
+          "time": "2026-12-30T12:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -60.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -64.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -71.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -76.0,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.0,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -76.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T13:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -60.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -64.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -71.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.0,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.1,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T14:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -60.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -64.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -71.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.5,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T15:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -60.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -65.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -71.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.5,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.2,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T16:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -61.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -65.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -71.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.0,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.1,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T17:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -61.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -71.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.5,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T18:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -61.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.5,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T19:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -61.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -76.5,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.1,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -76.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T20:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -61.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -76.0,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.0,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -76.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T21:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -67.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -76.0,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.0,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -76.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T22:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -67.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -76.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.6,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -76.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T23:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -75.5,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.0,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -75.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T00:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -75.5,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.0,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -75.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T01:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -74.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 15.0,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -74.5,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 16.9,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -74.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T02:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -67.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -74.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 15.0,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -74.5,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 16.9,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -74.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T03:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -67.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -76.0,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.0,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -76.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T04:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -71.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.5,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T05:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.7,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T06:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -76.0,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.0,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -76.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T07:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -67.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -75.5,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.0,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -75.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T08:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -74.0,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 16.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -74.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T09:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -74.5,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 16.9,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -74.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T10:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -74.5,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 16.9,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -74.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T11:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -71.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -74.5,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 16.9,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -74.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        }
+      ],
+      "observations": [
+        {
+          "time": "2026-12-30T18:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -61.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.5,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T06:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -76.0,
+              "relative_humidity_model_pct": 9.0,
+              "relative_humidity_ice_pct": 17.0,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -76.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        }
+      ]
+    },
+    "south_scandinavia": {
+      "key": "south_scandinavia",
+      "label": "Sydskandinavien",
+      "coordinates": {
+        "latitude": 59.0,
+        "longitude": 12.0
+      },
+      "forecast": [
+        {
+          "time": "2026-12-30T12:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -60.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -65.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T13:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -61.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -65.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.0,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.5,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T14:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -61.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.5,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.6,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T15:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -61.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -79.0,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.7,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -79.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T16:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.5,
+              "relative_humidity_model_pct": 12.0,
+              "relative_humidity_ice_pct": 22.4,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -79.0,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.7,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -79.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T17:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -74.0,
+              "relative_humidity_model_pct": 12.0,
+              "relative_humidity_ice_pct": 22.4,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -79.0,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.7,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -79.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T18:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -80.0,
+              "relative_humidity_model_pct": 22.0,
+              "relative_humidity_ice_pct": 42.5,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -80.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T19:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -61.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -80.0,
+              "relative_humidity_model_pct": 22.0,
+              "relative_humidity_ice_pct": 42.5,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -80.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T20:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -79.0,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.7,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -79.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T21:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.5,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -79.0,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.7,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -79.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T22:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -67.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.5,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.6,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-30T23:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.2,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.5,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.6,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T00:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.5,
+              "relative_humidity_model_pct": 12.0,
+              "relative_humidity_ice_pct": 22.4,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T01:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T02:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -69.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T03:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -69.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.5,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T04:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -69.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T05:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -69.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T06:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T07:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -64.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.4,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.0,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.5,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.9,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T08:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -64.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.4,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.5,
+              "relative_humidity_model_pct": 12.0,
+              "relative_humidity_ice_pct": 22.4,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -79.0,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.7,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -79.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T09:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -64.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.4,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -74.0,
+              "relative_humidity_model_pct": 12.0,
+              "relative_humidity_ice_pct": 22.4,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -79.0,
+              "relative_humidity_model_pct": 17.0,
+              "relative_humidity_ice_pct": 32.7,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -79.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T10:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -64.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -74.0,
+              "relative_humidity_model_pct": 12.0,
+              "relative_humidity_ice_pct": 22.4,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.5,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T11:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -64.0,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -69.0,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -74.0,
+              "relative_humidity_model_pct": 12.0,
+              "relative_humidity_ice_pct": 22.4,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -77.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.7,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -77.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        }
+      ],
+      "observations": [
+        {
+          "time": "2026-12-30T18:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -62.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -66.0,
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.1,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -72.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -80.0,
+              "relative_humidity_model_pct": 22.0,
+              "relative_humidity_ice_pct": 42.5,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -80.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2026-12-31T06:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 100,
+              "temperature_c": -63.5,
+              "relative_humidity_model_pct": 3.0,
+              "relative_humidity_ice_pct": 5.3,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 70,
+              "temperature_c": -68.5,
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "temperature_c": -73.5,
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.9,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "temperature_c": -78.0,
+              "relative_humidity_model_pct": 13.0,
+              "relative_humidity_ice_pct": 24.8,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -78.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "not_active",
+            "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        }
+      ]
+    }
+  },
+  "polar_vortex": {
+    "denmark": "ANALYSE AFVENTES",
+    "south_scandinavia": "ANALYSE AFVENTES",
+    "reason": "A validated hemispheric PV-gradient analysis is not implemented in this release."
+  },
+  "warnings": []
+}
