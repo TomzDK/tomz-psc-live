@@ -7,7 +7,7 @@ Data pipeline and WordPress display for a 24-hour upper-stratosphere forecast ov
 - Downloads hourly GFS forecast fields through the Open-Meteo GFS endpoint for two fixed reference points:
   - Denmark: 56.0°N, 10.0°E
   - South Scandinavia: 59.0°N, 12.0°E
-- Evaluates pressure levels 100, 70, 50, 40, 30, 20, 15 and 10 hPa.
+- Evaluates the pressure levels documented by the Open-Meteo GFS endpoint in the upper stratosphere: 100, 70, 50 and 30 hPa. The endpoint documentation does not list 40, 20, 15 or 10 hPa.
 - Calculates an ice-saturation indicator from model temperature and dew point using Murphy–Koop saturation vapour-pressure equations.
 - Publishes only the next 24 hours.
 - Preserves separate morning (06:00) and evening (18:00) observation snapshots.
