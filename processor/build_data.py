@@ -6,7 +6,7 @@ import json
 import math
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -109,9 +109,12 @@ def fetch_location(key: str, loc: dict) -> dict:
         })
     # Retain only timestamps in the next 24-hour window relative to retrieval.
     now = datetime.now(TZ)
-    forecast = [x for x in forecast if now <= datetime.fromisoformat(x["time"]).astimezone(TZ)
-                <= now.replace(minute=0, second=0, microsecond=0).replace(hour=now.hour) 
-                + __import__("datetime").timedelta(hours=24)]
+    start = now.replace(minute=0, second=0, microsecond=0)
+    end = start + timedelta(hours=24)
+    forecast = [
+        x for x in forecast
+        if start <= datetime.fromisoformat(x["time"]).replace(tzinfo=TZ) <= end
+    ]
     return {
         "key": key, "label": loc["label"],
         "coordinates": {"latitude": loc["latitude"], "longitude": loc["longitude"]},
