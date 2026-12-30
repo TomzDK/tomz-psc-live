@@ -44,3 +44,15 @@ Run locally:
 python -m pip install -r processor/requirements.txt
 python -m unittest discover -s processor/tests -v
 ```
+
+
+## KNMI regional cloud cover in WordPress
+
+The WordPress shortcode requests the latest MTG-CPP cloud-mask coverage from KNMI WCS for two local square areas, each 150 × 150 km and centred on the configured GPS point:
+
+- Gudbjerg: 55.153977, 10.685859
+- Ølstykke: 55.781502, 12.166170
+
+The WordPress server must have `TOMZ_KNMI_API_KEY` defined in `wp-config.php`. The API key is sent only from WordPress to KNMI and is not stored in this repository or exposed in page HTML. KNMI raster values are counted as clear (0) or cloudy (1); NoData values are excluded. The displayed cloud percentage is cloudy valid pixels divided by all valid pixels in the requested area. The result is cached in WordPress for 10 minutes.
+
+Display thresholds: 0–40% green; above 40% red. If the KNMI response, key, or valid raster pixels are missing, the page displays a data-unavailable message rather than inventing a percentage. The 150 km square is a local regional estimate around each site, not a whole-island average for Funen or Zealand.
