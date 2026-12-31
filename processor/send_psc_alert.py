@@ -16,7 +16,7 @@ DATA_FILE = ROOT / "data" / "psc-live.json"
 STATE_FILE = ROOT / "data" / "psc-alert-state.json"
 TZ = ZoneInfo("Europe/Copenhagen")
 THRESHOLD_C = -85.15
-RECIPIENTS = ["ohmann@waoomail.dk", "kontakt@tomz.dk"]
+RECIPIENTS = ["rasa.ohmann@live.dk", "kontakt@tomz.dk"]
 SUBJECT = "Mulige observationsforhold for perlemorsskyer!"
 
 
