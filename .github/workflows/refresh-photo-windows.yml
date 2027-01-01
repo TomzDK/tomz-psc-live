@@ -4,6 +4,8 @@ on:
   schedule:
     # GitHub cron is UTC: 07 UTC in winter and 06 UTC in summer equal 08:00 Copenhagen.
     - cron: "0 6,7 * * *"
+    # Also roll the dates forward shortly after Copenhagen midnight (UTC 23:00). 
+    - cron: "5 23 * * *"
   workflow_dispatch:
 
 permissions:
