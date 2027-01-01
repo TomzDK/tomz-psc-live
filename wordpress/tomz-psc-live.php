@@ -168,9 +168,9 @@ if (!function_exists('tomz_psc_live_render')) {
             .tomz-psc .red{background:#542b2d;color:#ff8585}.tomz-psc .orange{background:#59401e;color:#ffd18a}
             .tomz-psc .light-green{background:#344a2a;color:#c6f49b}.tomz-psc .green{background:#21452e;color:#a6f0b5}
             .tomz-psc .grey{background:#343a40;color:#d4dbe0}
-            .tomz-psc .scale{height:10px;border-radius:10px;background:linear-gradient(90deg,#d94b4b 0%,#d94b4b 42%,#e99c39 47%,#b5d77b 59%,#51b86b 100%);position:relative;margin:10px 0 5px}
+            .tomz-psc .scale{height:12px;border-radius:10px;background:linear-gradient(90deg,#e54848 0%,#e54848 33.333%,#22c55e 33.333%,#22c55e 66.666%,#f59e0b 66.666%,#f59e0b 100%);position:relative;margin:10px 0 5px}
             .tomz-psc .needle{position:absolute;top:-5px;width:3px;height:20px;background:#fff;border:1px solid #111;transform:translateX(-50%);border-radius:2px}
-            .tomz-psc .scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+            .tomz-psc .scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.tomz-psc .temperature-status{display:block;width:100%;margin:12px 0 14px;padding:11px 14px;border-radius:4px;font-size:13px;font-weight:800;letter-spacing:.045em;border:1px solid}.tomz-psc .temperature-status.red{background:#492323;color:#ff8585;border-color:#a84242}.tomz-psc .temperature-status.green{background:#21452e;color:#a6f0b5;border-color:#2c8a55}.tomz-psc .temperature-status.orange{background:#59401e;color:#ffd18a;border-color:#94712d}.tomz-psc .temperature-status.grey{background:#343a40;color:#d4dbe0;border-color:#59636d}
             .tomz-psc .meta{font-size:12px;color:var(--muted);margin:7px 0 0}
             .tomz-psc .vortex{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:13px}
             .tomz-psc .vortex strong{color:var(--gold);text-align:right}
@@ -257,10 +257,22 @@ if (!function_exists('tomz_psc_live_render')) {
               $forecast = is_array($loc['forecast'] ?? null) ? $loc['forecast'] : array();
               $current = $forecast[0] ?? array();
               $temp = $current['coldest_temperature_c'] ?? null;
-              $status = $current['temperature_class'] ?? array();
-              $code = $class_for($status['color'] ?? 'grey');
-              $status_label = $status['label'] ?? 'ANALYSE AFVENTES';
-              $needle = is_numeric($temp) ? max(0, min(100, ((-78 - (float)$temp) / 17) * 100)) : 0;
+              // Temperature indicator is independent of Polar Vortex status.
+              $rounded_temp = is_numeric($temp) ? (int) round((float) $temp, 0, PHP_ROUND_HALF_UP) : null;
+              if ($rounded_temp !== null && $rounded_temp >= -82 && $rounded_temp <= -78) {
+                  $code = 'red';
+                  $status_label = 'INAKTIV';
+              } elseif ($rounded_temp !== null && $rounded_temp >= -86 && $rounded_temp <= -83) {
+                  $code = 'green';
+                  $status_label = 'GOD AKTIVITET';
+              } elseif ($rounded_temp !== null && $rounded_temp >= -90 && $rounded_temp <= -87) {
+                  $code = 'orange';
+                  $status_label = 'EKSTREM AKTIVITET';
+              } else {
+                  $code = 'grey';
+                  $status_label = is_numeric($temp) ? 'UDEN FOR TEMPERATURSKALA' : 'TEMPERATURDATA MANGLER';
+              }
+              $needle = is_numeric($temp) ? max(0, min(100, ((-78 - (float)$temp) / 12) * 100)) : 0;
               $obs = is_array($loc['observations'] ?? null) ? $loc['observations'] : array();
           ?>
             <article class="card">
@@ -269,11 +281,11 @@ if (!function_exists('tomz_psc_live_render')) {
               <p class="meta">Prognosetid: <?php echo $e(isset($current['time']) ? $fmt_local_time($current['time']) : '—'); ?> lokal tid</p>
               <p class="meta">Temperaturbaseret klasse – ikke en bekræftet skyobservation</p>
               <div class="temp"><?php echo $e($fmt_temp($temp)); ?></div>
-              <div class="status <?php echo esc_attr($code); ?>"><?php echo $e($status_label); ?></div>
-              <div class="scale" aria-label="Temperaturskala fra minus 78 til minus 95 grader">
+              <div class="scale" role="img" aria-label="Temperaturskala: rød minus 78 til minus 82 grader, grøn minus 83 til minus 86 grader, orange minus 87 til minus 90 grader">
                 <span class="needle" style="left:<?php echo esc_attr((string)$needle); ?>%"></span>
               </div>
-              <div class="scale-labels"><span>−78 °C</span><span>−85 °C</span><span>−90 °C</span><span>−95 °C</span></div>
+              <div class="scale-labels"><span>−78 °C</span><span>−82 °C</span><span>−83 °C</span><span>−86 °C</span><span>−87 °C</span><span>−90 °C</span></div>
+              <div class="temperature-status <?php echo esc_attr($code); ?>"><?php echo $e($status_label); ?></div>
               <p class="meta">Koldeste niveau: <?php echo $e(isset($current['coldest_pressure_hpa']) ? $current['coldest_pressure_hpa'] . ' hPa' : '—'); ?></p>
               <p class="meta">Is-overmætning i beregnede niveauer: <?php echo !empty($current['ice_supersaturation_detected']) ? $e(implode(', ', $current['ice_supersaturated_levels_hpa']) . ' hPa') : 'Ikke påvist'; ?></p>
               <p class="meta">Beregnet PSC Type II-potentiale: <strong><?php echo !empty($current['psc_type_ii_model_potential']) ? 'DANNELSESBETINGELSER OPFYLDT' : 'DANNELSESBETINGELSER IKKE OPFYLDT'; ?></strong></p>

@@ -19,12 +19,16 @@ class PscMathTests(unittest.TestCase):
         rh_ice = build_data.ice_relative_humidity(-85.0, 50.0)
         self.assertGreater(rh_ice, 50.0)
 
-    def test_three_temperature_potential_categories(self):
-        self.assertEqual(build_data.temperature_class(-79.9)["code"], "inactive")
-        self.assertEqual(build_data.temperature_class(-80.0)["code"], "increasing")
-        self.assertEqual(build_data.temperature_class(-82.9)["code"], "increasing")
-        self.assertEqual(build_data.temperature_class(-83.0)["code"], "active")
-        self.assertEqual(build_data.temperature_class(-90.0)["code"], "active")
+    def test_temperature_indicator_bands(self):
+        self.assertEqual(build_data.temperature_class(-78.0)["code"], "inactive")
+        self.assertEqual(build_data.temperature_class(-82.0)["code"], "inactive")
+        self.assertEqual(build_data.temperature_class(-82.6)["code"], "good_activity")
+        self.assertEqual(build_data.temperature_class(-83.0)["code"], "good_activity")
+        self.assertEqual(build_data.temperature_class(-86.0)["code"], "good_activity")
+        self.assertEqual(build_data.temperature_class(-86.6)["code"], "extreme_activity")
+        self.assertEqual(build_data.temperature_class(-87.0)["code"], "extreme_activity")
+        self.assertEqual(build_data.temperature_class(-90.0)["code"], "extreme_activity")
+        self.assertEqual(build_data.temperature_class(-91.0)["code"], "outside_range")
 
     def test_missing_temperature_is_unknown(self):
         self.assertEqual(build_data.temperature_class(None)["code"], "unknown")
@@ -52,7 +56,7 @@ class PscMathTests(unittest.TestCase):
             [p["pressure_hpa"] for p in result["current"]["profile"]],
             [70, 50, 30]
         )
-        self.assertTrue(all(p["temperature_potential"]["code"] == "active"
+        self.assertTrue(all(p["temperature_potential"]["code"] == "good_activity"
                             for p in result["current"]["profile"]))
 
     @patch.object(build_data.requests, "get")
