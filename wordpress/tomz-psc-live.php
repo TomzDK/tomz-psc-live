@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) { exit; }
 if (!function_exists('tomz_psc_live_render')) {
     function tomz_psc_live_render() {
         $url = 'https://raw.githubusercontent.com/TomzDK/tomz-psc-live/main/data/psc-live.json';
-        $cache_key = 'tomz_psc_live_json_v1';
+        $cache_key = 'tomz_psc_live_json_v2';
         $data = get_transient($cache_key);
 
         if ($data === false) {
