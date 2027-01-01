@@ -375,7 +375,7 @@ if (!function_exists('tomz_psc_live_render')) {
                     }
                 ?>
                   <tr>
-                    <td><?php echo $e($fmt_local_time($f['time'], 'H:i')); ?></td>
+                    <td><?php echo $e($fmt_local_time($f['time'], 'd.m H:i')); ?></td>
                     <td class="temp-cell"><?php echo $e($fmt_temp($forecast_levels[30] ?? null)); ?></td>
                     <td class="temp-cell"><?php echo $e($fmt_temp($forecast_levels[50] ?? null)); ?></td>
                     <td class="temp-cell"><?php echo $e($fmt_temp($forecast_levels[70] ?? null)); ?></td>
