@@ -16,11 +16,12 @@ class PscMathTests(unittest.TestCase):
         rh_ice = build_data.ice_relative_humidity(-85.0, 50.0)
         self.assertGreater(rh_ice, 50.0)
 
-    def test_temperature_thresholds(self):
-        self.assertEqual(build_data.temperature_class(-85.0)["code"], "not_active")
-        self.assertEqual(build_data.temperature_class(-85.5)["code"], "active_potential")
-        self.assertEqual(build_data.temperature_class(-87.0)["code"], "strong_potential")
-        self.assertEqual(build_data.temperature_class(-89.0)["code"], "extreme_potential")
+    def test_three_temperature_potential_categories(self):
+        self.assertEqual(build_data.temperature_class(-79.9)["code"], "inactive")
+        self.assertEqual(build_data.temperature_class(-80.0)["code"], "increasing")
+        self.assertEqual(build_data.temperature_class(-82.9)["code"], "increasing")
+        self.assertEqual(build_data.temperature_class(-83.0)["code"], "active")
+        self.assertEqual(build_data.temperature_class(-90.0)["code"], "active")
 
     def test_missing_temperature_is_unknown(self):
         self.assertEqual(build_data.temperature_class(None)["code"], "unknown")
