@@ -6,6 +6,7 @@ import json
 import os
 import smtplib
 import ssl
+import sys
 from datetime import datetime, timedelta
 from email.message import EmailMessage
 from pathlib import Path
@@ -18,6 +19,7 @@ TZ = ZoneInfo("Europe/Copenhagen")
 THRESHOLD_C = -85.15
 RECIPIENTS = ["rasa.ohmann@live.dk", "kontakt@tomz.dk"]
 SUBJECT = "Mulige observationsforhold for perlemorsskyer!"
+TEST_SUBJECT = "TEST – TOMZ PSC LIVE mail-alarm"
 
 
 def parse_time(value: str) -> datetime:
@@ -119,7 +121,33 @@ def send_email(body: str) -> None:
             server.send_message(msg)
 
 
+def send_test_email() -> None:
+    now = datetime.now(TZ).strftime("%d.%m.%Y kl. %H:%M")
+    body = "\\n".join([
+        "Dette er en TESTMAIL fra TOMZ – POLARE STRATOSFÆRISKE SKYER · LIVE.",
+        "",
+        "Mail-systemets SMTP-forbindelse og modtagerliste testes.",
+        "Dette er ikke en reel PSC-alarm. De normale alarmbetingelser er ikke gennemtvunget,",
+        "og denne test ændrer ikke alarmens tilstand eller registrerer en alarm som sendt.",
+        "",
+        f"Test afsendt: {now} (dansk tid)",
+        "",
+        "TOMZ PSC LIVE: https://www.tomz.dk/perlemorsskyer/",
+    ])
+    global SUBJECT
+    original = SUBJECT
+    try:
+        SUBJECT = TEST_SUBJECT
+        send_email(body)
+    finally:
+        SUBJECT = original
+
+
 def main() -> int:
+    if "--test" in sys.argv:
+        send_test_email()
+        print("TEST email sent to both configured recipients.")
+        return 0
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     vortex = data.get("polar_vortex") or {}
     active = (
