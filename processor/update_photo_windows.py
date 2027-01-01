@@ -60,9 +60,7 @@ def make_window(day, place, morning):
 
 def main():
     now = datetime.now(TZ)
-    if now.hour != 8:
-        print(f"Skip: Copenhagen time is {now:%H:%M}; only refresh at 08:00.")
-        return 0
+    # Manual runs are allowed at any time; scheduled runs are timed for 08:00 Copenhagen.
     data = json.loads(OUT.read_text(encoding="utf-8"))
     today, tomorrow = now.date(), now.date() + timedelta(days=1)
     result = {}
