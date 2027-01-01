@@ -259,7 +259,7 @@ if (!function_exists('tomz_psc_live_render')) {
               $temp = $current['coldest_temperature_c'] ?? null;
               // Temperature indicator is independent of Polar Vortex status.
               $rounded_temp = is_numeric($temp) ? (int) round((float) $temp, 0, PHP_ROUND_HALF_UP) : null;
-              if ($rounded_temp !== null && $rounded_temp >= -82 && $rounded_temp <= -78) {
+              if ($rounded_temp !== null && $rounded_temp >= -82) {
                   $code = 'red';
                   $status_label = 'INAKTIV';
               } elseif ($rounded_temp !== null && $rounded_temp >= -86 && $rounded_temp <= -83) {

@@ -22,6 +22,8 @@ class PscMathTests(unittest.TestCase):
     def test_temperature_indicator_bands(self):
         self.assertEqual(build_data.temperature_class(-78.0)["code"], "inactive")
         self.assertEqual(build_data.temperature_class(-82.0)["code"], "inactive")
+        self.assertEqual(build_data.temperature_class(-77.0)["code"], "inactive")
+        self.assertEqual(build_data.temperature_class(-60.0)["code"], "inactive")
         self.assertEqual(build_data.temperature_class(-82.6)["code"], "good_activity")
         self.assertEqual(build_data.temperature_class(-83.0)["code"], "good_activity")
         self.assertEqual(build_data.temperature_class(-86.0)["code"], "good_activity")
