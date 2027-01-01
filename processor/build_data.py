@@ -76,18 +76,18 @@ def fetch_location(key: str, loc: dict) -> dict:
         for level in LEVELS:
             tv = (h.get(f"temperature_{level}hPa") or [None] * count)[i]
             rhv = (h.get(f"relative_humidity_{level}hPa") or [None] * count)[i]
-            if tv is None or rhv is None:
+            if tv is None:
                 continue
             try:
-                rh_ice = ice_relative_humidity(float(tv), float(rhv))
-            except (ValueError, OverflowError):
+                rh_ice = ice_relative_humidity(float(tv), float(rhv)) if rhv is not None else None
+            except (TypeError, ValueError, OverflowError):
                 rh_ice = None
             profile.append({
                 "pressure_hpa": level,
                 "altitude_approx_km": ALTITUDE_KM[level],
                 "temperature_c": round(float(tv), 2),
                 "temperature_potential": temperature_class(float(tv)),
-                "relative_humidity_model_pct": round(float(rhv), 2),
+                "relative_humidity_model_pct": round(float(rhv), 2) if rhv is not None else None,
                 "relative_humidity_ice_pct": round(rh_ice, 1) if rh_ice is not None else None,
                 "ice_supersaturated": bool(rh_ice is not None and rh_ice >= 100.0)
             })
