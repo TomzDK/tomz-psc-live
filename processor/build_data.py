@@ -43,14 +43,19 @@ def ice_relative_humidity(temp_c: float, rh_water_pct: float) -> float:
     return rh_water_pct * saturation_vapour_pressure_water(t) / saturation_vapour_pressure_ice(t)
 
 def temperature_class(temp_c: float | None) -> dict:
-    """Operational temperature-potential categories; not cloud detection."""
+    """Temperature indicator only; independent of Polar Vortex status."""
     if temp_c is None:
         return {"code": "unknown", "label": "TEMPERATURDATA MANGLER", "color": "grey"}
-    if temp_c > -80.0:
+    # Classify to the nearest whole degree so the specified integer bands
+    # cover decimal-valued model temperatures without gaps.
+    rounded = math.floor(float(temp_c) + 0.5)
+    if -82 >= rounded >= -78:
         return {"code": "inactive", "label": "INAKTIV", "color": "red"}
-    if temp_c > -83.0:
-        return {"code": "increasing", "label": "TILTAGENDE", "color": "orange"}
-    return {"code": "active", "label": "AKTIV", "color": "green"}
+    if -86 <= rounded <= -83:
+        return {"code": "good_activity", "label": "GOD AKTIVITET", "color": "green"}
+    if -90 <= rounded <= -87:
+        return {"code": "extreme_activity", "label": "EKSTREM AKTIVITET", "color": "orange"}
+    return {"code": "outside_range", "label": "UDEN FOR TEMPERATURSKALA", "color": "grey"}
 
 def fetch_location(key: str, loc: dict) -> dict:
     hourly = []
@@ -134,10 +139,11 @@ def main() -> int:
         "forecast_hours": 24,
         "pressure_levels_hpa": list(LEVELS),
         "altitude_approx_km": {str(k): v for k, v in ALTITUDE_KM.items()},
-        "temperature_potential_thresholds_c": {
-            "inactive_above": -80.0,
-            "increasing_above": -83.0,
-            "active_at_or_below": -83.0
+        "temperature_indicator_bands_c": {
+            "inactive_red": [-78, -82],
+            "good_activity_green": [-83, -86],
+            "extreme_activity_orange": [-87, -90],
+            "classification": "nearest_whole_degree"
         },
         "scientific_note": (
             "Model-derived potential only; not satellite confirmation. Upper-stratospheric "
