@@ -1,5 +1,8 @@
 import sys
 import unittest
+from datetime import datetime, timedelta
+
+from unittest.mock import Mock, patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -25,6 +28,32 @@ class PscMathTests(unittest.TestCase):
 
     def test_missing_temperature_is_unknown(self):
         self.assertEqual(build_data.temperature_class(None)["code"], "unknown")
+
+    @patch.object(build_data.requests, "get")
+    def test_fetch_location_builds_three_level_current_and_forecast(self, get):
+        start = datetime.now(build_data.TZ).replace(minute=0, second=0, microsecond=0)
+        times = [(start + timedelta(hours=i)).isoformat() for i in range(24)]
+        hourly = {"time": times}
+        for level in build_data.LEVELS:
+            hourly[f"temperature_{level}hPa"] = [-84.0] * 24
+            hourly[f"relative_humidity_{level}hPa"] = [50.0] * 24
+        response = Mock()
+        response.json.return_value = {"hourly": hourly}
+        response.raise_for_status.return_value = None
+        get.return_value = response
+
+        result = build_data.fetch_location(
+            "denmark", {"label": "Danmark", "latitude": 56.0, "longitude": 10.0}
+        )
+
+        self.assertEqual(len(result["forecast"]), 24)
+        self.assertEqual(result["current"], result["forecast"][0])
+        self.assertEqual(
+            [p["pressure_hpa"] for p in result["current"]["profile"]],
+            [70, 50, 30]
+        )
+        self.assertTrue(all(p["temperature_potential"]["code"] == "active"
+                            for p in result["current"]["profile"]))
 
 
 if __name__ == "__main__":
