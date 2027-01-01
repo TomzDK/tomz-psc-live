@@ -55,6 +55,25 @@ class PscMathTests(unittest.TestCase):
         self.assertTrue(all(p["temperature_potential"]["code"] == "active"
                             for p in result["current"]["profile"]))
 
+    @patch.object(build_data.requests, "get")
+    def test_temperature_is_retained_when_humidity_is_missing(self, get):
+        start = datetime.now(build_data.TZ).replace(minute=0, second=0, microsecond=0)
+        times = [(start + timedelta(hours=i)).isoformat() for i in range(24)]
+        hourly = {"time": times}
+        for level in build_data.LEVELS:
+            hourly[f"temperature_{level}hPa"] = [-84.0] * 24
+            hourly[f"relative_humidity_{level}hPa"] = [None] * 24
+        response = Mock()
+        response.json.return_value = {"hourly": hourly}
+        response.raise_for_status.return_value = None
+        get.return_value = response
+        result = build_data.fetch_location(
+            "denmark", {"label": "Danmark", "latitude": 56.0, "longitude": 10.0}
+        )
+        self.assertEqual(len(result["current"]["profile"]), 3)
+        self.assertEqual(result["current"]["profile"][0]["temperature_c"], -84.0)
+        self.assertIsNone(result["current"]["profile"][0]["relative_humidity_ice_pct"])
+
 
 if __name__ == "__main__":
     unittest.main()
