@@ -2,6 +2,12 @@ name: Build PSC forecast
 
 on:
   workflow_dispatch:
+    inputs:
+      send_alerts:
+        description: "Send PSC email alerts if alert conditions are met"
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "25 3,9,15,21 * * *"
 
@@ -40,6 +46,7 @@ jobs:
         run: python processor/polar_vortex.py
 
       - name: Check PSC alert and send email if conditions are met
+        if: github.event_name == 'schedule' || inputs.send_alerts
         env:
           SMTP_HOST: mail.tomz.dk
           SMTP_PORT: "465"
