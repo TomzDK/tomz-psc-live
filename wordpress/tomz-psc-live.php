@@ -178,7 +178,7 @@ if (!function_exists('tomz_psc_live_render')) {
             .tomz-psc .vortex-indicator.active{background:#173d29;color:#65e69a;border:1px solid #2c8a55}
             .tomz-psc .vortex-indicator.inactive{background:#492323;color:#ff7777;border:1px solid #a84242}
             .tomz-psc .vortex-indicator.pending{background:#493b1e;color:#ffd16b;border:1px solid #94712d}
-            .tomz-psc .vortex-wrap{text-align:left!important;padding:12px 0 4px!important}
+            .tomz-psc .vortex-wrap{text-align:left!important;padding:12px 0 4px!important}.tomz-psc .vortex-wrap h3{margin:0 0 8px}
             .tomz-psc .vortex-live-data{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;color:var(--muted);font-size:11px}
             .tomz-psc .vortex-live-data strong{color:#edf1f4;font-weight:700;font-variant-numeric:tabular-nums}
             .tomz-psc .vortex-scale{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.45}
@@ -278,13 +278,13 @@ if (!function_exists('tomz_psc_live_render')) {
               <p class="meta">Is-overmætning i beregnede niveauer: <?php echo !empty($current['ice_supersaturation_detected']) ? $e(implode(', ', $current['ice_supersaturated_levels_hpa']) . ' hPa') : 'Ikke påvist'; ?></p>
               <p class="meta">Beregnet PSC Type II-potentiale: <strong><?php echo !empty($current['psc_type_ii_model_potential']) ? 'DANNELSESBETINGELSER OPFYLDT' : 'DANNELSESBETINGELSER IKKE OPFYLDT'; ?></strong></p>
               <div class="section">
-                <h3>POLAR VORTEX</h3>
                 <?php
                   $pv_status = (string) ($data['polar_vortex']['status'] ?? 'AFVENTER');
                   $pv_code = (string) ($data['polar_vortex']['status_code'] ?? 'pending');
                   $pv_class = $pv_code === 'active' ? 'active' : ($pv_code === 'inactive' ? 'inactive' : 'pending');
                 ?>
                 <div class="vortex-wrap">
+                  <h3>POLAR VORTEX</h3>
                   <span class="vortex-indicator <?php echo $e($pv_class); ?>"><?php echo $e($pv_status); ?></span>
                   <?php
                     $pv_analysis = is_array($data['polar_vortex']['analysis'] ?? null) ? $data['polar_vortex']['analysis'] : array();
@@ -344,12 +344,12 @@ if (!function_exists('tomz_psc_live_render')) {
                   <?php endif; ?>
                 </div>
                 <div class="photo-row">
-                  <strong>Observationsvindue idag</strong>
+                  <strong>Observationsvindue i aften</strong>
                   <div class="photo-time"><?php echo $e($evening['label'] ?? 'Afventer beregning'); ?></div>
                   <div class="photo-date"><?php echo $e(isset($evening['date']) ? date_i18n('d.m.Y', strtotime($evening['date'])) : ''); ?></div>
                 </div>
                 <div class="photo-row">
-                  <strong>Observationvindue imorgen tidlig</strong>
+                  <strong>Observationsvindue i morgen tidlig</strong>
                   <div class="photo-time"><?php echo $e($morning['label'] ?? 'Afventer beregning'); ?></div>
                   <div class="photo-date"><?php echo $e(isset($morning['date']) ? date_i18n('d.m.Y', strtotime($morning['date'])) : ''); ?></div>
                 </div>
