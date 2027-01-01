@@ -46,6 +46,14 @@ jobs:
           print(f"Verified {len(location['forecast'])} forecast hours and levels {sorted(levels)}")
           PY
 
+      - name: Upload generated PSC JSON for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: psc-live-json-test
+          path: data/psc-live.json
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
