@@ -49,7 +49,7 @@ def temperature_class(temp_c: float | None) -> dict:
     # Classify to the nearest whole degree so the specified integer bands
     # cover decimal-valued model temperatures without gaps.
     rounded = math.floor(float(temp_c) + 0.5)
-    if -82 <= rounded <= -78:
+    if rounded >= -82:
         return {"code": "inactive", "label": "INAKTIV", "color": "red"}
     if -86 <= rounded <= -83:
         return {"code": "good_activity", "label": "GOD AKTIVITET", "color": "green"}
