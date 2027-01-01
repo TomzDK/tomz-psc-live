@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) { exit; }
 if (!function_exists('tomz_psc_live_render')) {
     function tomz_psc_live_render() {
         $url = 'https://raw.githubusercontent.com/TomzDK/tomz-psc-live/main/data/psc-live.json';
-        $cache_key = 'tomz_psc_live_json_v1';
+        $cache_key = 'tomz_psc_live_json_v2';
         $data = get_transient($cache_key);
 
         if ($data === false) {
@@ -154,6 +154,14 @@ if (!function_exists('tomz_psc_live_render')) {
             .tomz-psc h3{font-size:17px;margin-bottom:14px;color:#fff}
             .tomz-psc .sub{color:var(--muted);font-size:13px;margin-bottom:24px}
             .tomz-psc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+            .tomz-psc .level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+            .tomz-psc .level-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+            .tomz-psc .level-card h3{margin:0 0 4px;font-size:15px}
+            .tomz-psc .level-card .altitude{font-size:11px;color:var(--muted)}
+            .tomz-psc .level-card .temp{font-size:clamp(28px,4vw,42px);margin:12px 0}
+            .tomz-psc .current-time{color:var(--muted);font-size:12px;margin:0 0 8px}
+            .tomz-psc .forecast td.temp-cell{font-variant-numeric:tabular-nums;font-weight:650}
+            @media(max-width:680px){.tomz-psc .level-grid{grid-template-columns:1fr}}
             .tomz-psc .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
             .tomz-psc .temp{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1.1;margin:8px 0 16px;font-variant-numeric:tabular-nums}
             .tomz-psc .status{font-size:13px;font-weight:800;letter-spacing:.035em;padding:9px 11px;border-radius:4px;display:inline-block;margin:0 0 15px}
@@ -206,7 +214,7 @@ if (!function_exists('tomz_psc_live_render')) {
             @media(max-width:680px){.tomz-psc .grid{grid-template-columns:1fr}.tomz-psc .card{padding:15px}.tomz-psc .forecast{font-size:11px}}
           </style>
           <h2>POLARE STRATOSFÆRISKE SKYER · LIVE</h2>
-          <p class="sub">PSC TYPE II · 24-TIMERS MODELPROGNOSE · DANMARK</p>
+          <p class="sub">TEMPERATURBASERET PSC-POTENTIALE · 30 / 50 / 70 hPa · DANMARK</p>
         <?php if (!is_array($data)) : ?>
           <div class="error">Live-data kan ikke hentes lige nu. Prøv igen senere. Data opdateres automatisk, når prognosekørslen er gennemført.</div>
         <?php else : ?>
@@ -217,6 +225,32 @@ if (!function_exists('tomz_psc_live_render')) {
               'denmark' => 'Danmark'
           );
           ?>
+          <?php
+            $dk_current = $data['locations']['denmark']['current'] ?? ($data['locations']['denmark']['forecast'][0] ?? array());
+            $current_profiles = is_array($dk_current['profile'] ?? null) ? $dk_current['profile'] : array();
+            $profiles_by_level = array();
+            foreach ($current_profiles as $profile_item) {
+                $profiles_by_level[(int)($profile_item['pressure_hpa'] ?? 0)] = $profile_item;
+            }
+          ?>
+          <h3>AKTUELLE STRATOSFÆRETEMPERATURER</h3>
+          <p class="current-time">Modeltidspunkt: <?php echo $e(isset($dk_current['time']) ? $fmt_local_time($dk_current['time']) : '—'); ?> · dansk lokal tid</p>
+          <div class="level-grid">
+            <?php foreach (array(30, 50, 70) as $level) :
+                $profile_item = $profiles_by_level[$level] ?? array();
+                $level_temp = $profile_item['temperature_c'] ?? null;
+                $level_status = $profile_item['temperature_potential'] ?? array();
+                $level_color = $class_for($level_status['color'] ?? 'grey');
+            ?>
+              <article class="level-card">
+                <h3><?php echo $level; ?> hPa</h3>
+                <div class="altitude">Ca. <?php echo $e($profile_item['altitude_approx_km'] ?? ($level === 30 ? 24 : ($level === 50 ? 21 : 19))); ?> km højde</div>
+                <div class="temp"><?php echo $e($fmt_temp($level_temp)); ?></div>
+                <div class="status <?php echo esc_attr($level_color); ?>"><?php echo $e($level_status['label'] ?? 'TEMPERATURDATA MANGLER'); ?></div>
+                <p class="meta">Temperaturbaseret PSC-potentiale</p>
+              </article>
+            <?php endforeach; ?>
+          </div>
           <div class="grid">
           <?php foreach ($locations as $key => $label) :
               $loc = $data['locations'][$key] ?? array();
@@ -326,27 +360,25 @@ if (!function_exists('tomz_psc_live_render')) {
           </div>
           </div>
           <details class="forecast-details">
-            <summary>24-TIMERS PROGNOSE · KOLDESTE STRATOSFÆRETEMPERATUR</summary>
+            <summary>24-TIMERS TEMPERATURPROGNOSE · 30 / 50 / 70 hPa</summary>
             <div class="forecast-content">
             <?php foreach ($locations as $key => $label) :
                 $forecast = $data['locations'][$key]['forecast'] ?? array();
             ?>
               <h3><?php echo $e($label); ?></h3>
               <div style="overflow-x:auto">
-                <table class="forecast"><thead><tr><th>Tid</th><th>Temp.</th><th>Niveau</th><th>RH over is</th><th>PSC II-potentiale</th></tr></thead><tbody>
+                <table class="forecast"><thead><tr><th>Tidspunkt</th><th>30 hPa</th><th>50 hPa</th><th>70 hPa</th></tr></thead><tbody>
                 <?php foreach ($forecast as $f) :
-                    $rh_values = array();
+                    $forecast_levels = array();
                     foreach (($f['profile'] ?? array()) as $p) {
-                        if (is_numeric($p['relative_humidity_ice_pct'] ?? null)) { $rh_values[] = (float)$p['relative_humidity_ice_pct']; }
+                        $forecast_levels[(int)($p['pressure_hpa'] ?? 0)] = $p['temperature_c'] ?? null;
                     }
-                    $max_rh = $rh_values ? max($rh_values) : null;
                 ?>
                   <tr>
-                    <td><?php echo $e($fmt_local_time($f['time'], 'H:i')); ?></td>
-                    <td><?php echo $e($fmt_temp($f['coldest_temperature_c'] ?? null)); ?></td>
-                    <td><?php echo $e(isset($f['coldest_pressure_hpa']) ? $f['coldest_pressure_hpa'] . ' hPa' : '—'); ?></td>
-                    <td><?php echo $e(is_numeric($max_rh) ? number_format_i18n($max_rh, 0) . '%' : '—'); ?></td>
-                    <td><?php echo !empty($f['psc_type_ii_model_potential']) ? '<span class="pill">INDIKERET</span>' : '<span class="pill">—</span>'; ?></td>
+                    <td><?php echo $e($fmt_local_time($f['time'], 'd.m H:i')); ?></td>
+                    <td class="temp-cell"><?php echo $e($fmt_temp($forecast_levels[30] ?? null)); ?></td>
+                    <td class="temp-cell"><?php echo $e($fmt_temp($forecast_levels[50] ?? null)); ?></td>
+                    <td class="temp-cell"><?php echo $e($fmt_temp($forecast_levels[70] ?? null)); ?></td>
                   </tr>
                 <?php endforeach; ?>
                 </tbody></table>
@@ -354,7 +386,7 @@ if (!function_exists('tomz_psc_live_render')) {
             <?php endforeach; ?>
             </div>
           </details>
-          <p class="note">Datakilde: Open-Meteo GFS. Prognosen er modelberegnet og ikke en direkte observation. Genereret: <?php echo $e($generated ? gmdate('d.m.Y H:i', $generated) . ' UTC' : 'ukendt'); ?><?php echo $age !== null ? ' · Dataalder: ' . $e($age) . ' min.' : ''; ?>. Temperaturklasser er operationelle tærskler. Beregnet PSC-potentiale er ikke en observation eller satellitbekræftelse. Luftfugtighed i den øvre stratosfære er usikker.</p>
+          <p class="note">Datakilde: Open-Meteo GFS. Aktuel temperatur er første tilgængelige modeltidspunkt og er ikke en direkte observation. Prognosen er modelberegnet. Genereret: <?php echo $e($generated ? gmdate('d.m.Y H:i', $generated) . ' UTC' : 'ukendt'); ?><?php echo $age !== null ? ' · Dataalder: ' . $e($age) . ' min.' : ''; ?>. Temperaturklasser er operationelle tærskler. Beregnet PSC-potentiale er ikke en observation eller satellitbekræftelse. Luftfugtighed i den øvre stratosfære er usikker.</p>
         <?php endif; ?>
         </section>
         <?php

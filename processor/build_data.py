@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "psc-live.json"
 API = "https://api.open-meteo.com/v1/gfs"
 TZ = ZoneInfo("Europe/Copenhagen")
-LEVELS = (100, 70, 50, 30)  # GFS API pressure levels documented for this endpoint
+LEVELS = (70, 50, 30)  # PSC dashboard levels (hPa)
+ALTITUDE_KM = {30: 24.0, 50: 21.0, 70: 19.0}  # approximate geopotential heights
 LOCATIONS = {
     "denmark": {"label": "Danmark", "latitude": 56.0, "longitude": 10.0},
 }
@@ -42,15 +43,14 @@ def ice_relative_humidity(temp_c: float, rh_water_pct: float) -> float:
     return rh_water_pct * saturation_vapour_pressure_water(t) / saturation_vapour_pressure_ice(t)
 
 def temperature_class(temp_c: float | None) -> dict:
+    """Operational temperature-potential categories; not cloud detection."""
     if temp_c is None:
         return {"code": "unknown", "label": "TEMPERATURDATA MANGLER", "color": "grey"}
-    if temp_c > -85.15:
-        return {"code": "not_active", "label": "IKKE AKTIVE POLARE STRATOSFÆRISKE SKYER", "color": "red"}
-    if temp_c > -86.0:
-        return {"code": "active_potential", "label": "AKTIVE POLARE STRATOSFÆRISKE SKYER", "color": "orange"}
-    if temp_c > -88.0:
-        return {"code": "strong_potential", "label": "KRAFTIGE POLARE STRATOSFÆRISKE SKYER", "color": "light-green"}
-    return {"code": "extreme_potential", "label": "EKSTREME FORHOLD", "color": "green"}
+    if temp_c > -80.0:
+        return {"code": "inactive", "label": "INAKTIV", "color": "red"}
+    if temp_c > -83.0:
+        return {"code": "increasing", "label": "TILTAGENDE", "color": "orange"}
+    return {"code": "active", "label": "AKTIV", "color": "green"}
 
 def fetch_location(key: str, loc: dict) -> dict:
     hourly = []
@@ -76,16 +76,18 @@ def fetch_location(key: str, loc: dict) -> dict:
         for level in LEVELS:
             tv = (h.get(f"temperature_{level}hPa") or [None] * count)[i]
             rhv = (h.get(f"relative_humidity_{level}hPa") or [None] * count)[i]
-            if tv is None or rhv is None:
+            if tv is None:
                 continue
             try:
-                rh_ice = ice_relative_humidity(float(tv), float(rhv))
-            except (ValueError, OverflowError):
+                rh_ice = ice_relative_humidity(float(tv), float(rhv)) if rhv is not None else None
+            except (TypeError, ValueError, OverflowError):
                 rh_ice = None
             profile.append({
                 "pressure_hpa": level,
+                "altitude_approx_km": ALTITUDE_KM[level],
                 "temperature_c": round(float(tv), 2),
-                "relative_humidity_model_pct": round(float(rhv), 2),
+                "temperature_potential": temperature_class(float(tv)),
+                "relative_humidity_model_pct": round(float(rhv), 2) if rhv is not None else None,
                 "relative_humidity_ice_pct": round(rh_ice, 1) if rh_ice is not None else None,
                 "ice_supersaturated": bool(rh_ice is not None and rh_ice >= 100.0)
             })
@@ -117,6 +119,7 @@ def fetch_location(key: str, loc: dict) -> dict:
     return {
         "key": key, "label": loc["label"],
         "coordinates": {"latitude": loc["latitude"], "longitude": loc["longitude"]},
+        "current": forecast[0] if forecast else {},
         "forecast": forecast,
         "observations": [x for x in forecast if datetime.fromisoformat(x["time"]).hour in (6, 18)]
     }
@@ -124,12 +127,18 @@ def fetch_location(key: str, loc: dict) -> dict:
 def main() -> int:
     generated = datetime.now(timezone.utc).isoformat()
     result = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at_utc": generated,
         "source": "Open-Meteo GFS",
         "source_url": "https://open-meteo.com/en/docs/gfs-api",
         "forecast_hours": 24,
         "pressure_levels_hpa": list(LEVELS),
+        "altitude_approx_km": {str(k): v for k, v in ALTITUDE_KM.items()},
+        "temperature_potential_thresholds_c": {
+            "inactive_above": -80.0,
+            "increasing_above": -83.0,
+            "active_at_or_below": -83.0
+        },
         "scientific_note": (
             "Model-derived potential only; not satellite confirmation. Upper-stratospheric "
             "humidity is uncertain. RH over ice is estimated by converting model RH assumed "
@@ -146,7 +155,7 @@ def main() -> int:
             result["locations"][key] = {
                 "key": key, "label": loc["label"],
                 "coordinates": {"latitude": loc["latitude"], "longitude": loc["longitude"]},
-                "forecast": [], "observations": [], "error": str(exc)
+                "current": {}, "forecast": [], "observations": [], "error": str(exc)
             }
     result["polar_vortex"] = {
         "denmark": "ANALYSE AFVENTES",

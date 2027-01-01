@@ -1,0 +1,65 @@
+name: Validate PSC code
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "processor/**"
+      - "wordpress/**"
+      - ".github/workflows/validate-psc.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install -r processor/requirements.txt
+
+      - name: Run PSC unit tests
+        run: python -m unittest discover -s processor/tests -v
+
+      - name: Build and verify live GFS JSON (no email alerts)
+        run: |
+          python processor/build_data.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("data/psc-live.json").read_text(encoding="utf-8"))
+          assert data.get("schema_version") == 2, "Unexpected JSON schema"
+          location = data["locations"]["denmark"]
+          assert location.get("current"), "Missing current model profile"
+          assert location.get("forecast"), "Missing 24-hour forecast"
+          levels = {p["pressure_hpa"] for p in location["current"].get("profile", [])}
+          assert levels == {30, 50, 70}, f"Expected 30/50/70 hPa, got {levels}"
+          print(f"Verified {len(location['forecast'])} forecast hours and levels {sorted(levels)}")
+          PY
+
+      - name: Upload generated PSC JSON for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: psc-live-json-test
+          path: data/psc-live.json
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+
+      - name: Check WordPress snippet syntax
+        run: |
+          { printf '<?php\n'; cat wordpress/tomz-psc-live.php; } > /tmp/tomz-psc-live-lint.php
+          php -l /tmp/tomz-psc-live-lint.php
