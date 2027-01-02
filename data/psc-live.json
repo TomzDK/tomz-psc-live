@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2027-01-02T04:08:48.919251+00:00",
+  "generated_at_utc": "2027-01-02T09:57:56.546378+00:00",
   "source": "Open-Meteo GFS",
   "source_url": "https://open-meteo.com/en/docs/gfs-api",
   "forecast_hours": 24,
@@ -39,7 +39,7 @@
         "longitude": 10.0
       },
       "current": {
-        "time": "2027-01-02T05:00:00",
+        "time": "2027-01-02T10:00:00",
         "profile": [
           {
             "pressure_hpa": 70,
@@ -57,14 +57,14 @@
           {
             "pressure_hpa": 50,
             "altitude_approx_km": 21.0,
-            "temperature_c": -73.0,
+            "temperature_c": -72.5,
             "temperature_potential": {
               "code": "inactive",
               "label": "INAKTIV",
               "color": "red"
             },
             "relative_humidity_model_pct": 8.0,
-            "relative_humidity_ice_pct": 14.9,
+            "relative_humidity_ice_pct": 14.8,
             "ice_supersaturated": false
           },
           {
@@ -95,287 +95,12 @@
       },
       "forecast": [
         {
-          "time": "2027-01-02T05:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 70,
-              "altitude_approx_km": 19.0,
-              "temperature_c": -70.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "altitude_approx_km": 21.0,
-              "temperature_c": -73.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.9,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "altitude_approx_km": 24.0,
-              "temperature_c": -74.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.5,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -74.5,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "inactive",
-            "label": "INAKTIV",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        },
-        {
-          "time": "2027-01-02T06:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 70,
-              "altitude_approx_km": 19.0,
-              "temperature_c": -70.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "altitude_approx_km": 21.0,
-              "temperature_c": -73.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.9,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "altitude_approx_km": 24.0,
-              "temperature_c": -74.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.5,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -74.5,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "inactive",
-            "label": "INAKTIV",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        },
-        {
-          "time": "2027-01-02T07:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 70,
-              "altitude_approx_km": 19.0,
-              "temperature_c": -69.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "altitude_approx_km": 21.0,
-              "temperature_c": -73.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.9,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "altitude_approx_km": 24.0,
-              "temperature_c": -75.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.5,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -75.0,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "inactive",
-            "label": "INAKTIV",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        },
-        {
-          "time": "2027-01-02T08:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 70,
-              "altitude_approx_km": 19.0,
-              "temperature_c": -69.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "altitude_approx_km": 21.0,
-              "temperature_c": -73.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.9,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "altitude_approx_km": 24.0,
-              "temperature_c": -74.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.5,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -74.5,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "inactive",
-            "label": "INAKTIV",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        },
-        {
-          "time": "2027-01-02T09:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 70,
-              "altitude_approx_km": 19.0,
-              "temperature_c": -69.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "altitude_approx_km": 21.0,
-              "temperature_c": -73.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.9,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "altitude_approx_km": 24.0,
-              "temperature_c": -74.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.5,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -74.5,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "inactive",
-            "label": "INAKTIV",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        },
-        {
           "time": "2027-01-02T10:00:00",
           "profile": [
             {
               "pressure_hpa": 70,
               "altitude_approx_km": 19.0,
-              "temperature_c": -69.5,
+              "temperature_c": -70.0,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -388,14 +113,14 @@
             {
               "pressure_hpa": 50,
               "altitude_approx_km": 21.0,
-              "temperature_c": -73.0,
+              "temperature_c": -72.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
                 "color": "red"
               },
               "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.9,
+              "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
@@ -430,7 +155,7 @@
             {
               "pressure_hpa": 70,
               "altitude_approx_km": 19.0,
-              "temperature_c": -69.5,
+              "temperature_c": -70.0,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -511,7 +236,7 @@
             {
               "pressure_hpa": 30,
               "altitude_approx_km": 24.0,
-              "temperature_c": -74.0,
+              "temperature_c": -74.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -522,7 +247,7 @@
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -74.0,
+          "coldest_temperature_c": -74.5,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "inactive",
@@ -595,7 +320,7 @@
             {
               "pressure_hpa": 70,
               "altitude_approx_km": 19.0,
-              "temperature_c": -70.0,
+              "temperature_c": -69.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -621,7 +346,7 @@
             {
               "pressure_hpa": 30,
               "altitude_approx_km": 24.0,
-              "temperature_c": -73.5,
+              "temperature_c": -74.0,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -632,7 +357,7 @@
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -73.5,
+          "coldest_temperature_c": -74.0,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "inactive",
@@ -650,7 +375,7 @@
             {
               "pressure_hpa": 70,
               "altitude_approx_km": 19.0,
-              "temperature_c": -70.0,
+              "temperature_c": -69.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -676,7 +401,7 @@
             {
               "pressure_hpa": 30,
               "altitude_approx_km": 24.0,
-              "temperature_c": -73.5,
+              "temperature_c": -74.0,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -687,7 +412,7 @@
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -73.5,
+          "coldest_temperature_c": -74.0,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "inactive",
@@ -705,7 +430,7 @@
             {
               "pressure_hpa": 70,
               "altitude_approx_km": 19.0,
-              "temperature_c": -70.0,
+              "temperature_c": -69.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -731,7 +456,7 @@
             {
               "pressure_hpa": 30,
               "altitude_approx_km": 24.0,
-              "temperature_c": -73.5,
+              "temperature_c": -74.0,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -742,7 +467,7 @@
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -73.5,
+          "coldest_temperature_c": -74.0,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "inactive",
@@ -773,7 +498,7 @@
             {
               "pressure_hpa": 50,
               "altitude_approx_km": 21.0,
-              "temperature_c": -72.0,
+              "temperature_c": -72.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -786,7 +511,7 @@
             {
               "pressure_hpa": 30,
               "altitude_approx_km": 24.0,
-              "temperature_c": -73.5,
+              "temperature_c": -74.0,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -797,7 +522,7 @@
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -73.5,
+          "coldest_temperature_c": -74.0,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "inactive",
@@ -828,7 +553,7 @@
             {
               "pressure_hpa": 50,
               "altitude_approx_km": 21.0,
-              "temperature_c": -72.0,
+              "temperature_c": -72.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -951,18 +676,18 @@
             {
               "pressure_hpa": 30,
               "altitude_approx_km": 24.0,
-              "temperature_c": -73.0,
+              "temperature_c": -73.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
                 "color": "red"
               },
               "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.4,
+              "relative_humidity_ice_pct": 7.5,
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -73.0,
+          "coldest_temperature_c": -73.5,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "inactive",
@@ -1006,7 +731,7 @@
             {
               "pressure_hpa": 30,
               "altitude_approx_km": 24.0,
-              "temperature_c": -72.5,
+              "temperature_c": -73.0,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -1017,7 +742,7 @@
               "ice_supersaturated": false
             }
           ],
-          "coldest_temperature_c": -72.5,
+          "coldest_temperature_c": -73.0,
           "coldest_pressure_hpa": 30,
           "temperature_class": {
             "code": "inactive",
@@ -1035,20 +760,20 @@
             {
               "pressure_hpa": 70,
               "altitude_approx_km": 19.0,
-              "temperature_c": -69.5,
+              "temperature_c": -69.0,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
                 "color": "red"
               },
               "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.8,
+              "relative_humidity_ice_pct": 12.7,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "altitude_approx_km": 21.0,
-              "temperature_c": -71.0,
+              "temperature_c": -70.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -1056,61 +781,6 @@
               },
               "relative_humidity_model_pct": 8.0,
               "relative_humidity_ice_pct": 14.7,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "altitude_approx_km": 24.0,
-              "temperature_c": -72.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.4,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -72.5,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "inactive",
-            "label": "INAKTIV",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        },
-        {
-          "time": "2027-01-02T23:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 70,
-              "altitude_approx_km": 19.0,
-              "temperature_c": -69.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "altitude_approx_km": 21.0,
-              "temperature_c": -71.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.8,
               "ice_supersaturated": false
             },
             {
@@ -1140,7 +810,7 @@
           "quality": "model_estimate"
         },
         {
-          "time": "2027-01-03T00:00:00",
+          "time": "2027-01-02T23:00:00",
           "profile": [
             {
               "pressure_hpa": 70,
@@ -1195,7 +865,7 @@
           "quality": "model_estimate"
         },
         {
-          "time": "2027-01-03T01:00:00",
+          "time": "2027-01-03T00:00:00",
           "profile": [
             {
               "pressure_hpa": 70,
@@ -1214,6 +884,61 @@
               "pressure_hpa": 50,
               "altitude_approx_km": 21.0,
               "temperature_c": -71.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "altitude_approx_km": 24.0,
+              "temperature_c": -74.0,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.5,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -74.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "inactive",
+            "label": "INAKTIV",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2027-01-03T01:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 70,
+              "altitude_approx_km": 19.0,
+              "temperature_c": -69.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "altitude_approx_km": 21.0,
+              "temperature_c": -72.0,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -1255,20 +980,20 @@
             {
               "pressure_hpa": 70,
               "altitude_approx_km": 19.0,
-              "temperature_c": -69.0,
+              "temperature_c": -69.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
                 "color": "red"
               },
               "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.7,
+              "relative_humidity_ice_pct": 12.8,
               "ice_supersaturated": false
             },
             {
               "pressure_hpa": 50,
               "altitude_approx_km": 21.0,
-              "temperature_c": -72.0,
+              "temperature_c": -72.5,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -1310,61 +1035,6 @@
             {
               "pressure_hpa": 70,
               "altitude_approx_km": 19.0,
-              "temperature_c": -69.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.7,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "altitude_approx_km": 21.0,
-              "temperature_c": -72.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "altitude_approx_km": 24.0,
-              "temperature_c": -74.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.5,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -74.0,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "inactive",
-            "label": "INAKTIV",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        },
-        {
-          "time": "2027-01-03T04:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 70,
-              "altitude_approx_km": 19.0,
               "temperature_c": -69.5,
               "temperature_potential": {
                 "code": "inactive",
@@ -1379,118 +1049,6 @@
               "pressure_hpa": 50,
               "altitude_approx_km": 21.0,
               "temperature_c": -72.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "altitude_approx_km": 24.0,
-              "temperature_c": -74.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.5,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -74.0,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "inactive",
-            "label": "INAKTIV",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        }
-      ],
-      "observations": [
-        {
-          "time": "2027-01-02T06:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 70,
-              "altitude_approx_km": 19.0,
-              "temperature_c": -70.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "altitude_approx_km": 21.0,
-              "temperature_c": -73.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 8.0,
-              "relative_humidity_ice_pct": 14.9,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 30,
-              "altitude_approx_km": 24.0,
-              "temperature_c": -74.5,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 4.0,
-              "relative_humidity_ice_pct": 7.5,
-              "ice_supersaturated": false
-            }
-          ],
-          "coldest_temperature_c": -74.5,
-          "coldest_pressure_hpa": 30,
-          "temperature_class": {
-            "code": "inactive",
-            "label": "INAKTIV",
-            "color": "red"
-          },
-          "ice_supersaturation_detected": false,
-          "ice_supersaturated_levels_hpa": [],
-          "psc_type_ii_model_potential": false,
-          "quality": "model_estimate"
-        },
-        {
-          "time": "2027-01-02T18:00:00",
-          "profile": [
-            {
-              "pressure_hpa": 70,
-              "altitude_approx_km": 19.0,
-              "temperature_c": -70.0,
-              "temperature_potential": {
-                "code": "inactive",
-                "label": "INAKTIV",
-                "color": "red"
-              },
-              "relative_humidity_model_pct": 7.0,
-              "relative_humidity_ice_pct": 12.8,
-              "ice_supersaturated": false
-            },
-            {
-              "pressure_hpa": 50,
-              "altitude_approx_km": 21.0,
-              "temperature_c": -72.0,
               "temperature_potential": {
                 "code": "inactive",
                 "label": "INAKTIV",
@@ -1525,6 +1083,448 @@
           "ice_supersaturated_levels_hpa": [],
           "psc_type_ii_model_potential": false,
           "quality": "model_estimate"
+        },
+        {
+          "time": "2027-01-03T04:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 70,
+              "altitude_approx_km": 19.0,
+              "temperature_c": -69.0,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "altitude_approx_km": 21.0,
+              "temperature_c": -72.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "altitude_approx_km": 24.0,
+              "temperature_c": -73.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.5,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -73.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "inactive",
+            "label": "INAKTIV",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2027-01-03T05:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 70,
+              "altitude_approx_km": 19.0,
+              "temperature_c": -69.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "altitude_approx_km": 21.0,
+              "temperature_c": -72.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "altitude_approx_km": 24.0,
+              "temperature_c": -73.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.5,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -73.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "inactive",
+            "label": "INAKTIV",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2027-01-03T06:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 70,
+              "altitude_approx_km": 19.0,
+              "temperature_c": -69.0,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "altitude_approx_km": 21.0,
+              "temperature_c": -72.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "altitude_approx_km": 24.0,
+              "temperature_c": -73.0,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.4,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -73.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "inactive",
+            "label": "INAKTIV",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2027-01-03T07:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 70,
+              "altitude_approx_km": 19.0,
+              "temperature_c": -69.0,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "altitude_approx_km": 21.0,
+              "temperature_c": -71.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "altitude_approx_km": 24.0,
+              "temperature_c": -72.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.4,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -72.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "inactive",
+            "label": "INAKTIV",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2027-01-03T08:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 70,
+              "altitude_approx_km": 19.0,
+              "temperature_c": -69.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "altitude_approx_km": 21.0,
+              "temperature_c": -71.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "altitude_approx_km": 24.0,
+              "temperature_c": -72.0,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.4,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -72.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "inactive",
+            "label": "INAKTIV",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2027-01-03T09:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 70,
+              "altitude_approx_km": 19.0,
+              "temperature_c": -69.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "altitude_approx_km": 21.0,
+              "temperature_c": -71.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "altitude_approx_km": 24.0,
+              "temperature_c": -72.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.4,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -72.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "inactive",
+            "label": "INAKTIV",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        }
+      ],
+      "observations": [
+        {
+          "time": "2027-01-02T18:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 70,
+              "altitude_approx_km": 19.0,
+              "temperature_c": -70.0,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "altitude_approx_km": 21.0,
+              "temperature_c": -72.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "altitude_approx_km": 24.0,
+              "temperature_c": -73.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.5,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -73.5,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "inactive",
+            "label": "INAKTIV",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
+        },
+        {
+          "time": "2027-01-03T06:00:00",
+          "profile": [
+            {
+              "pressure_hpa": 70,
+              "altitude_approx_km": 19.0,
+              "temperature_c": -69.0,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 7.0,
+              "relative_humidity_ice_pct": 12.7,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 50,
+              "altitude_approx_km": 21.0,
+              "temperature_c": -72.5,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 8.0,
+              "relative_humidity_ice_pct": 14.8,
+              "ice_supersaturated": false
+            },
+            {
+              "pressure_hpa": 30,
+              "altitude_approx_km": 24.0,
+              "temperature_c": -73.0,
+              "temperature_potential": {
+                "code": "inactive",
+                "label": "INAKTIV",
+                "color": "red"
+              },
+              "relative_humidity_model_pct": 4.0,
+              "relative_humidity_ice_pct": 7.4,
+              "ice_supersaturated": false
+            }
+          ],
+          "coldest_temperature_c": -73.0,
+          "coldest_pressure_hpa": 30,
+          "temperature_class": {
+            "code": "inactive",
+            "label": "INAKTIV",
+            "color": "red"
+          },
+          "ice_supersaturation_detected": false,
+          "ice_supersaturated_levels_hpa": [],
+          "psc_type_ii_model_potential": false,
+          "quality": "model_estimate"
         }
       ]
     }
@@ -1538,17 +1538,17 @@
       "analysis_surface_k": 450.0,
       "method": "Nash et al. (1996) equivalent-latitude PV-gradient/wind criterion",
       "vortex_edge_equivalent_latitude_deg": 66.5,
-      "vortex_edge_pv_pvu": 26.85,
-      "vortex_edge_wind_p90_ms": 34.62,
+      "vortex_edge_pv_pvu": 26.84,
+      "vortex_edge_wind_p90_ms": 32.97,
       "nash_15_2_ms_reference_exceeded": true,
       "south_scandinavia_reference": {
         "latitude": 59.0,
         "longitude": 12.0
       },
-      "south_scandinavia_pv_pvu": 30.76,
-      "south_scandinavia_equivalent_latitude_deg": 72.71,
-      "south_scandinavia_vs_edge_equivalent_latitude_deg": 6.21,
-      "south_scandinavia_temperature_30hpa_c": -78.12,
+      "south_scandinavia_pv_pvu": 29.97,
+      "south_scandinavia_equivalent_latitude_deg": 70.51,
+      "south_scandinavia_vs_edge_equivalent_latitude_deg": 4.01,
+      "south_scandinavia_temperature_30hpa_c": -78.3,
       "psc_temperature_threshold_c": -85.15,
       "psc_conditions": {
         "vortex_covers_reference_region": true,
@@ -1556,21 +1556,21 @@
         "combined_indicator": "inactive"
       },
       "vortex_centre": {
-        "latitude": 78.65,
-        "longitude": 346.0
+        "latitude": 77.94,
+        "longitude": 348.41
       },
       "quality": "model_diagnosis",
       "note": "Geografisk placering er klassificeret ved PV på 450 K ved referencepunktet 56°N, 10°E. Det er en modeldiagnose, ikke en direkte observation.",
       "source_data": {
         "source": "NOAA GFS 0.25 degree",
-        "filename": "gfs.t00z.pgrb2.0p25.f003",
-        "cycle_utc": "2027-01-02T00:00:00+00:00",
+        "filename": "gfs.t06z.pgrb2.0p25.f003",
+        "cycle_utc": "2027-01-02T06:00:00+00:00",
         "forecast_hour": 3,
-        "valid_time_utc": "2027-01-02T03:00:00+00:00",
+        "valid_time_utc": "2027-01-02T09:00:00+00:00",
         "download_bytes": 15062016
       },
-      "valid_time_utc": "2027-01-02T03:00:00+00:00",
-      "computed_at_utc": "2027-01-02T04:09:32.373448+00:00",
+      "valid_time_utc": "2027-01-02T09:00:00+00:00",
+      "computed_at_utc": "2027-01-02T09:57:59.127135+00:00",
       "grid_spacing_deg": 0.5,
       "pressure_levels_hpa": [
         100.0,
